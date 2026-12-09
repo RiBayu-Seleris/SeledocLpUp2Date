@@ -1,121 +1,138 @@
-import { useRef, useState } from 'react'
-import { SECTION_IDS, useContent } from '../../data/content'
-import { useReducedMotion } from '../../hooks/useMediaQuery'
+import { m } from 'framer-motion'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { useContent } from '../../data/content'
 import { PRODUCTS } from '../../data/ecosystem'
-import { useReveal } from '../animations/useReveal'
-import { ProductArt } from '../ecosystem/ProductArt'
-import { ProductLogo } from '../ui/ProductLogo'
+import { gsap, ScrollTrigger } from '../../experience/motion'
+import { useActiveSection } from '../../hooks/useActiveSection'
+import { SmartLink } from '../ui/SmartLink'
 
-const ORDER = ['selica', 'selora', 'selfit', 'seledoc']
+const PRODUCT_IDS = PRODUCTS.map(({ id }) => `app-${id}`)
+const OPEN = 'inset(0% 0% 0% 0%)'
+const ENTER = [
+  { clipPath: 'inset(100% 0% 0% 0%)', xPercent: 0, yPercent: 13, scale: 1.08 },
+  { clipPath: 'inset(0% 100% 0% 0%)', xPercent: -14, yPercent: 3, scale: 1.06 },
+]
 
-function LogoPlate({ product, size = 'md' }) {
-  const height = size === 'md' ? (product === 'selica' ? 34 : 26) : product === 'selica' ? 30 : 24
+function ProductImage({ product, concept, className }) {
+  const { image, width, height } = product
   return (
-    <span className="inline-flex h-[52px] items-center rounded-[14px] bg-white px-4 shadow-sm">
-      <ProductLogo product={product} height={height} />
-    </span>
+    <figure className={className}>
+      <img src={image} width={width} height={height} alt="" loading="lazy" decoding="async" />
+      <figcaption>{concept}</figcaption>
+    </figure>
   )
 }
 
-export function Intelligence() {
-  const { intelligence, products } = useContent()
-  const scope = useRef(null)
-  const [open, setOpen] = useState('selica')
-  const reduced = useReducedMotion()
-  useReveal(scope)
+export function Intelligence({ reduced }) {
+  const { intelligence, products, ui } = useContent()
+  const showcase = useRef(null)
+  const [active, setActive] = useState(0)
+  const [cinematic, setCinematic] = useState(false)
+  const section = useActiveSection(PRODUCT_IDS, !cinematic)
+  const current = cinematic ? PRODUCT_IDS[active] : section
+
+  useLayoutEffect(() => {
+    if (reduced) return
+    const root = showcase.current
+    const motion = gsap.matchMedia()
+    motion.add('(min-width: 48rem) and (min-height: 640px)', () => {
+      setCinematic(true)
+      const slides = Array.from(root.querySelectorAll('.keynote-slide'))
+      const steps = Array.from(root.querySelectorAll('.keynote-step'))
+      const stage = root.querySelector('.keynote-stage')
+      const planes = slides.map((slide) => slide.querySelector('.keynote-plane'))
+      const accents = slides.map((slide) => slide.querySelector('.keynote-accent'))
+      const ending = { progress: 0 }
+      const timeline = gsap.timeline({ paused: true, defaults: { ease: 'none' } })
+      let shown = 0
+
+      // A single scrubbed timeline keeps the previous layer underneath the reveal
+      // and rewinds the same composition when direction changes mid-transition.
+      timeline.to(ending, { progress: 1, duration: steps.length }, 0)
+      ENTER.forEach(({ clipPath, ...entry }, index) => {
+        const start = index + 0.83
+        const duration = 0.39
+        const next = index + 1
+        timeline
+          .fromTo(slides[next], { clipPath }, { clipPath: OPEN, duration }, start)
+          .fromTo(planes[next], entry, { xPercent: 0, yPercent: 0, scale: 1, duration }, start)
+          .fromTo(accents[next], { xPercent: -11, scale: 1.08 }, { xPercent: 0, scale: 1, duration }, start)
+          .fromTo(planes[index], { xPercent: 0, yPercent: 0, scale: 1 }, {
+            xPercent: index === 0 ? 7 : -5, yPercent: index === 0 ? -4 : 2, scale: 0.96, duration,
+            immediateRender: false,
+          }, start)
+      })
+
+      function sync({ progress }) {
+        timeline.progress(progress)
+        const index = Math.min(steps.length - 1, Math.floor(progress * steps.length))
+        if (index === shown) return
+        shown = index
+        setActive(index)
+        stage.dataset.product = PRODUCTS[index].id
+      }
+
+      const track = ScrollTrigger.create({
+        trigger: root.querySelector('.keynote-track'),
+        start: 'top 52%', end: 'bottom 52%',
+        onUpdate: sync,
+        onRefresh: sync,
+      })
+      steps.forEach((step) => {
+        gsap.fromTo(step.querySelector('h3'), { clipPath: 'inset(0 0 24% 0)', y: 18 }, {
+          clipPath: 'inset(0 0 0% 0)', y: 0, ease: 'none',
+          scrollTrigger: { trigger: step, start: 'top 86%', end: 'center 63%', scrub: true },
+        })
+      })
+      sync(track)
+      return () => {
+        delete stage.dataset.product
+        setCinematic(false)
+        setActive(0)
+      }
+    })
+    return () => motion.revert()
+  }, [reduced])
 
   return (
-    <section
-      id={SECTION_IDS.intelligence}
-      ref={scope}
-      aria-labelledby="intelligence-title"
-      className="relative bg-ice py-24 sm:py-28 lg:py-36"
-    >
+    <section ref={showcase} id="intelligence" className="keynote section-space" aria-labelledby="showcase-title" tabIndex={-1}>
       <div className="shell">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:gap-16">
-          <div>
-            <p data-reveal className="kicker">
-              {intelligence.kicker}
-            </p>
-            <h2 id="intelligence-title" data-reveal className="display-2 mt-5 max-w-[620px] text-ink">
-              {intelligence.title}
-            </h2>
+        <div className="section-heading">
+          <p className="eyebrow">{intelligence.kicker}</p>
+          <h2 id="showcase-title">{intelligence.title}</h2>
+        </div>
+        <div className="keynote-track">
+          <div className="keynote-rail">
+            <nav aria-label={intelligence.kicker} className="keynote-nav">
+              {PRODUCTS.map(({ id, name }) => (
+                <SmartLink key={id} href={`#app-${id}`} aria-current={current === `app-${id}` ? 'location' : undefined}>
+                  <m.span whileHover={{ y: -2 }}>{name}</m.span>
+                </SmartLink>
+              ))}
+            </nav>
+            <div className="keynote-stage" aria-hidden="true" data-product={PRODUCTS[0].id}>
+              <div className="keynote-window">
+                {PRODUCTS.map((product) => (
+                  <div key={product.id} className="keynote-slide" data-product={product.id}>
+                    <div className="keynote-accent" />
+                    <ProductImage product={product} concept={ui.concept} className="keynote-plane" />
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-          <p data-reveal className="max-w-[500px] text-[16px] leading-[1.75] text-body sm:text-[17px] lg:justify-self-end lg:pb-1.5">
-            {intelligence.body}
-          </p>
-        </div>
-
-        <div data-reveal-group className="mt-14 hidden h-[560px] gap-3 xl:flex">
-          {ORDER.map((key, index) => {
-            const isOpen = open === key
-            const copy = products[key]
-            return (
-              <article
-                key={key}
-                data-reveal
-                tabIndex={0}
-                aria-label={`${PRODUCTS[key].name} — ${copy.positioning}`}
-                onMouseEnter={() => setOpen(key)}
-                onFocus={() => setOpen(key)}
-                onClick={() => setOpen(key)}
-                className="intel-panel group relative min-w-0 basis-0 cursor-pointer overflow-hidden rounded-[28px] outline-offset-4"
-                style={{ flexGrow: isOpen ? 2.4 : 1 }}
-              >
-                <ProductArt product={key} top="36%" scale={isOpen ? 1 : 0.84} animate={!reduced && isOpen} className="absolute inset-0" />
-                <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(2,11,38,0)_30%,rgba(2,11,38,0.62)_100%)]" />
-                <div className="absolute inset-x-7 top-7 flex items-start justify-between gap-3 font-mono text-[12px] font-medium tracking-[0.12em] text-white/85 uppercase">
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                  <span
-                    className={`intel-reveal text-right ${isOpen ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0'}`}
-                  >
-                    {intelligence.focus} · {copy.focus}
-                  </span>
+          <div>
+            {PRODUCTS.map((product) => (
+              <article id={`app-${product.id}`} className="keynote-step" key={product.id} data-product={product.id} aria-labelledby={`${product.id}-title`} tabIndex={-1}>
+                <div>
+                  <p className="eyebrow"><span className="node-dot" />{products[product.id].positioning}</p>
+                  <h3 id={`${product.id}-title`}>{product.name}</h3>
+                  <p className="lede">{products[product.id].body}</p>
                 </div>
-                <div className="absolute inset-x-7 top-[316px]">
-                  <LogoPlate product={key} />
-                  <h3 className="mt-4 max-w-[380px] font-display text-[24px] leading-[1.2] font-semibold tracking-[-0.02em] text-white">
-                    {copy.positioning}
-                  </h3>
-                  <p
-                    className={`intel-reveal mt-3 w-[360px] max-w-full text-[15px] leading-[1.65] text-white/85 ${
-                      isOpen ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
-                    }`}
-                  >
-                    {copy.intro}
-                  </p>
-                </div>
+                <ProductImage product={product} concept={ui.concept} className="keynote-inline" />
               </article>
-            )
-          })}
-        </div>
-
-        <div data-reveal-group className="mt-12 grid gap-4 sm:grid-cols-2 xl:hidden">
-          {ORDER.map((key, index) => {
-            const copy = products[key]
-            return (
-              <article key={key} data-reveal className="overflow-hidden rounded-[24px] border border-line bg-white">
-                <div className="relative">
-                  <ProductArt product={key} animate={!reduced} className="relative h-52 sm:h-56" />
-                  <span className="absolute top-5 left-5 font-mono text-[12px] font-medium tracking-[0.12em] text-white/85">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span className="absolute bottom-4 left-5">
-                    <LogoPlate product={key} size="sm" />
-                  </span>
-                </div>
-                <div className="p-6">
-                  <p className="font-mono text-[11.5px] font-medium tracking-[0.12em] text-muted uppercase">
-                    {intelligence.focus} · {copy.focus}
-                  </p>
-                  <h3 className="mt-2.5 font-display text-[20px] leading-tight font-semibold tracking-[-0.02em] text-ink">
-                    {copy.positioning}
-                  </h3>
-                  <p className="mt-2.5 text-[15px] leading-[1.65] text-body">{copy.intro}</p>
-                </div>
-              </article>
-            )
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>

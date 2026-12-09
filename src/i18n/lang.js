@@ -33,10 +33,15 @@ applyDocumentLang(current)
 export function setLang(lang) {
   if (lang === current) return
   current = lang
+  const url = new URL(window.location.href)
+  if (url.searchParams.has('lang')) {
+    url.searchParams.set('lang', lang)
+    window.history.replaceState(window.history.state, '', url)
+  }
   try {
     localStorage.setItem(STORAGE_KEY, lang)
   } catch {
-    current = lang
+    // The selected language is still available for this visit.
   }
   applyDocumentLang(lang)
   listeners.forEach((listener) => listener())

@@ -1,26 +1,13 @@
-import { SECTION_IDS } from '../../data/content'
 import { partnershipHref } from '../../data/site.config'
 import { SmartLink } from './SmartLink'
 
-export function PartnershipLink({ children, className, onPending }) {
+export function PartnershipLink({ children, className }) {
   const href = partnershipHref()
-  if (href) {
-    return (
-      <a href={href} className={className} {...(/^https?:/.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-        {children}
-      </a>
-    )
-  }
-  if (onPending) {
-    return (
-      <button type="button" onClick={onPending} className={className}>
-        {children}
-      </button>
-    )
-  }
+  if (!href) return <SmartLink href="#contact" className={className}>{children}</SmartLink>
+
   return (
-    <SmartLink href={`#${SECTION_IDS.contact}`} className={className}>
+    <a href={href} className={className} {...(href.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
       {children}
-    </SmartLink>
+    </a>
   )
 }
