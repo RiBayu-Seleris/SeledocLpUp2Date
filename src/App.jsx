@@ -1,58 +1,44 @@
 import { useEffect } from 'react'
 import { useContent } from './data/content'
 import { Footer } from './components/layout/Footer'
+import { SmoothScroll } from './components/layout/SmoothScroll'
 import { Navbar } from './components/navigation/Navbar'
 import { Business } from './components/sections/Business'
+import { Connect } from './components/sections/Connect'
 import { Ecosystem } from './components/sections/Ecosystem'
+import { Experience } from './components/sections/Experience'
 import { FinalCta } from './components/sections/FinalCta'
 import { Hero } from './components/sections/Hero'
 import { Individuals } from './components/sections/Individuals'
-import { Journey } from './components/sections/Journey'
-import { Services } from './components/sections/Services'
-import { MotionProvider } from './experience/MotionProvider'
-import { useEditorialMotion, useReducedMotion, useSmoothScrolling } from './experience/motion'
-import { usePagePosition } from './experience/usePagePosition'
+import { Intelligence } from './components/sections/Intelligence'
 
 export default function App() {
   const { ui, meta } = useContent()
-  const reduced = useReducedMotion()
-  useSmoothScrolling()
-  useEditorialMotion(reduced)
-  const journeyPosition = usePagePosition()
-
-  useEffect(() => {
-    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => {
-      link.setAttribute('href', new URL(link.getAttribute('href'), document.baseURI).href)
-    })
-  }, [])
 
   useEffect(() => {
     document.title = meta.title
-    for (const [selector, value] of [
-      ['meta[name="description"]', meta.description],
-      ['meta[property="og:title"]', meta.title],
-      ['meta[property="og:description"]', meta.description],
-      ['meta[property="og:locale"]', meta.locale],
-      ['meta[property="og:locale:alternate"]', meta.locale === 'id_ID' ? 'en_US' : 'id_ID'],
-    ]) {
-      document.querySelector(selector)?.setAttribute('content', value)
-    }
-  }, [meta])
+  }, [meta.title])
 
   return (
-    <MotionProvider reduced={reduced}>
-      <a href="#main" className="skip-link">{ui.skip}</a>
+    <SmoothScroll>
+      <a
+        href="#main"
+        className="sr-only z-[60] rounded-full bg-white px-4 py-2 text-[14px] font-semibold text-ink shadow-sm focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >
+        {ui.skip}
+      </a>
       <Navbar />
       <main id="main" tabIndex={-1}>
-        <Hero reduced={reduced} />
-        <Ecosystem reduced={reduced} />
-        <Journey reduced={reduced} restorePosition={journeyPosition} />
-        <Services reduced={reduced} />
+        <Hero />
+        <Ecosystem />
+        <Intelligence />
+        <Connect />
+        <Experience />
         <Individuals />
         <Business />
         <FinalCta />
       </main>
       <Footer />
-    </MotionProvider>
+    </SmoothScroll>
   )
 }

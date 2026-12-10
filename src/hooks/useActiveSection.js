@@ -1,47 +1,21 @@
 import { useEffect, useState } from 'react'
 
-export function useActiveSection(ids, enabled = true) {
+export function useActiveSection(ids) {
   const [active, setActive] = useState('')
-
+  const key = ids.join('|')
   useEffect(() => {
-    if (!enabled) return
-    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean)
-    let ranges = []
-    let offset = 0
-    let frame = 0
-
-    const update = () => {
-      frame = 0
-      const readingLine = window.scrollY + offset
-      const section = ranges.find(({ top, bottom }) => top <= readingLine && bottom > readingLine)
-      setActive(section?.id ?? '')
-    }
-    const measure = () => {
-      const scroll = window.scrollY
-      offset = Math.min(140, window.innerHeight * 0.24)
-      ranges = sections.map((element) => {
-        const { top, bottom } = element.getBoundingClientRect()
-        return { id: element.id, top: top + scroll, bottom: bottom + scroll }
-      })
-      update()
-    }
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update)
-    }
-    const observer = 'ResizeObserver' in window ? new ResizeObserver(measure) : null
-
-    measure()
-    sections.forEach((section) => observer?.observe(section))
-    observer?.observe(document.body)
-    window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', measure)
-    return () => {
-      observer?.disconnect()
-      window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', measure)
-      cancelAnimationFrame(frame)
-    }
-  }, [enabled, ids])
-
+    const sections = key
+      .split('|')
+      .map((id) => document.getElementById(id))
+      .filter(Boolean)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id)
+      },
+      { rootMargin: '-35% 0px -64% 0px' },
+    )
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [key])
   return active
 }

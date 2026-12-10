@@ -1,13 +1,54 @@
-import selica from '../assets/products/selica.svg'
-import selora from '../assets/products/selora.svg'
-import selfit from '../assets/products/selfit.svg'
+import selicaLogo from '../assets/products/selica.svg'
+import selfitLogo from '../assets/products/selfit.svg'
+import seloraLogo from '../assets/products/selora.svg'
+import seledocLogo from '../assets/brand/seledoc-logo.webp'
 
-import selicaIcon from '../assets/products/selica-icon.webp'
-import seloraIcon from '../assets/products/selora-icon.webp'
-import selfitIcon from '../assets/products/selfit-icon.webp'
+export const PRODUCT_ORDER = ['seledoc', 'selica', 'selora', 'selfit']
+export const SATELLITES = ['selica', 'selora', 'selfit']
 
-export const PRODUCTS = [
-  { id: 'selica', name: 'SELICA', logo: selica, icon: selicaIcon, color: '#12A386', url: 'https://seleriscare.ai/' },
-  { id: 'selora', name: 'SELORA', logo: selora, icon: seloraIcon, color: '#A945B8', url: 'https://lp-selora.seleris.ai/' },
-  { id: 'selfit', name: 'SELFIT+', logo: selfit, icon: selfitIcon, color: '#1297CF', url: 'https://lp-selfit.seleris.ai/' },
-]
+export const PRODUCTS = {
+  seledoc: {
+    key: 'seledoc',
+    name: 'SELEDOC',
+    color: '#0a54ab',
+    glow: '#16b9e2',
+    logo: seledocLogo,
+    logoRatio: 546 / 120,
+    texture: 'textures/seledoc-logo.webp',
+    textureRatio: 546 / 120,
+    url: null,
+  },
+  selica: {
+    key: 'selica',
+    name: 'Selica',
+    color: '#12a386',
+    glow: '#3ad6b4',
+    logo: selicaLogo,
+    logoRatio: 745 / 262,
+    texture: 'textures/selica.webp',
+    textureRatio: 900 / 316,
+    url: 'https://seleriscare.ai/',
+  },
+  selora: {
+    key: 'selora',
+    name: 'Selora',
+    color: '#a945b8',
+    glow: '#d58be0',
+    logo: seloraLogo,
+    logoRatio: 174.1 / 51.5,
+    texture: 'textures/selora.webp',
+    textureRatio: 900 / 261,
+    url: 'https://lp-selora.seleris.ai/',
+  },
+  selfit: {
+    key: 'selfit',
+    name: 'SelFit+',
+    color: '#1297cf',
+    glow: '#5cc8f0',
+    logo: selfitLogo,
+    logoRatio: 164 / 50,
+    texture: 'textures/selfit.webp',
+    textureRatio: 764 / 234,
+    url: 'https://lp-selfit.seleris.ai/',
+  },
+}
