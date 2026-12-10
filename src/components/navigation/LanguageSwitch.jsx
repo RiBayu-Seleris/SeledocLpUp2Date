@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m } from 'framer-motion'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useContent } from '../../data/content'
 import { LANGUAGES, setLang, useLang } from '../../i18n/lang'
@@ -35,9 +35,9 @@ export function LanguageSwitch() {
   }, [open, lang])
 
   const choose = (code) => {
-    setLang(code)
     setOpen(false)
     button.current?.focus()
+    requestAnimationFrame(() => setTimeout(() => setLang(code)))
   }
 
   const onListKey = (event) => {
@@ -53,10 +53,10 @@ export function LanguageSwitch() {
       <button
         ref={button}
         type="button"
-        aria-label={ui.changeLanguage}
+        aria-label={`${current.short}, ${ui.changeLanguage}`}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-controls={listId}
+        aria-controls={open ? listId : undefined}
         onClick={() => setOpen((value) => !value)}
         className="flex h-11 items-center gap-1.5 rounded-[10px] border border-[#dedede] bg-white px-2.5 text-ink shadow-sm transition-colors duration-300 hover:bg-frost lg:h-10 lg:rounded-full lg:px-3"
       >
@@ -72,7 +72,7 @@ export function LanguageSwitch() {
 
       <AnimatePresence>
         {open && (
-          <motion.ul
+          <m.ul
             id={listId}
             role="listbox"
             aria-label={ui.changeLanguage}
@@ -109,7 +109,7 @@ export function LanguageSwitch() {
                 </li>
               )
             })}
-          </motion.ul>
+          </m.ul>
         )}
       </AnimatePresence>
     </div>

@@ -8,19 +8,14 @@ export const SECTION_IDS = {
   experience: 'experience',
   individuals: 'individuals',
   partners: 'partners',
+  faq: 'faq',
   contact: 'contact',
-}
-
-const POSITIONING = {
-  selica: 'Healthcare Intelligence',
-  selora: 'Beauty & Health Intelligence',
-  selfit: 'Wellness Intelligence',
 }
 
 const SELERIS = 'https://seleris.ai'
 
 export const LINKS = {
-  playStore: 'https://play.google.com/store/search?q=blooxia&c=apps&hl=id',
+  playStore: 'https://play.google.com/store/search?q=blooxia&c=apps',
   instagram: 'https://www.instagram.com/selerisindonesia/',
   linkedin: 'https://www.linkedin.com/company/seleris-meditekno-internasional-smi/',
   tiktok: 'https://www.tiktok.com/@selerisindonesia?lang=id-ID',
@@ -28,7 +23,7 @@ export const LINKS = {
 
 const COMPANY_HREFS = [`${SELERIS}/about/company`, `${SELERIS}/term-and-condition`, `${SELERIS}/privacy`, `${SELERIS}/security`]
 
-function footer({ tagline, companyLinks, labels, disclaimer, copyright }) {
+function footer({ lang, tagline, companyLinks, socials, labels, disclaimer, copyright }) {
   return {
     legalName: 'PT Seleris Meditekno Internasional',
     tagline,
@@ -61,14 +56,14 @@ function footer({ tagline, companyLinks, labels, disclaimer, copyright }) {
     ],
     phone: { label: '+62 (21) 7883 5193', href: 'tel:+622178835193' },
     email: { label: 'info@seleris.ai', href: 'mailto:info@seleris.ai' },
-    playStore: LINKS.playStore,
+    playStore: `${LINKS.playStore}&hl=${lang}`,
     labels,
     disclaimer,
     copyright,
     socials: [
-      { id: 'instagram', label: 'Instagram Seleris', href: LINKS.instagram },
-      { id: 'linkedin', label: 'LinkedIn Seleris', href: LINKS.linkedin },
-      { id: 'tiktok', label: 'TikTok Seleris', href: LINKS.tiktok },
+      { id: 'instagram', label: socials[0], href: LINKS.instagram },
+      { id: 'linkedin', label: socials[1], href: LINKS.linkedin },
+      { id: 'tiktok', label: socials[2], href: LINKS.tiktok },
     ],
   }
 }
@@ -76,7 +71,10 @@ function footer({ tagline, companyLinks, labels, disclaimer, copyright }) {
 export const CONTENT = {
   id: {
     meta: {
-      title: 'SELEDOC — Ekosistem Telemedisin & Kesehatan Digital Terintegrasi',
+      title: 'SELEDOC: Platform Telemedisin yang Menaungi Selica, Selora, dan SelFit+',
+      description:
+        'SELEDOC adalah platform telemedisin dan konsultasi dokter online yang menaungi Selica, Selora, dan SelFit+. Saat ini dalam pengembangan.',
+      locale: 'id_ID',
     },
     ui: {
       skip: 'Lewati ke konten utama',
@@ -85,151 +83,155 @@ export const CONTENT = {
       closeMenu: 'Tutup menu',
       changeLanguage: 'Ganti bahasa',
       backToTop: 'SELEDOC, kembali ke atas',
-      logoAlt: 'SELEDOC — AI Teleconsultation & Telemedicine',
-      concept: 'Ilustrasi konsep',
-      inDevelopment: 'Dalam pengembangan',
-      visitSite: 'Kunjungi situs',
+      logoAlt: 'Logo SELEDOC',
       opensNewTab: '(membuka tab baru)',
     },
     nav: {
       items: [
         { href: '#ecosystem', label: 'Ekosistem' },
-        { href: '#intelligence', label: 'Produk' },
+        { href: '#intelligence', label: 'Aplikasi' },
         { href: '#experience', label: 'Telemedisin' },
         { href: '#individuals', label: 'Untuk Individu' },
         { href: '#partners', label: 'Untuk Bisnis' },
       ],
       cta: 'Diskusi Kemitraan',
     },
-    products: {
-      seledoc: {
-        positioning: 'Telemedisin & Konsultasi Dokter Online',
-        intro: 'SELEDOC adalah platform telemedisin dan konsultasi dokter online yang menaungi Selica, Selora, dan SelFit+.',
-        focus: 'Telemedisin · Konsultasi',
-      },
+    apps: {
       selica: {
-        positioning: POSITIONING.selica,
-        intro: 'Selica menghadirkan kecerdasan kesehatan di bawah naungan SELEDOC.',
-        focus: 'Kesehatan',
+        positioning: 'Kecerdasan Kesehatan',
+        text: 'Platform kesehatan yang mengotomatiskan pemantauan kondisi pengguna dan memberikan wawasan preventif secara langsung.',
+        visit: 'Kunjungi situs Selica',
+        personAlt: 'Seorang pria memegang ponsel di depan wajahnya',
+        screenAlt: 'Tampilan aplikasi Selica di tiga ponsel',
+        sceneAlt: 'Dua ponsel dengan aplikasi Selica di atas alas batu',
       },
       selora: {
-        positioning: POSITIONING.selora,
-        intro: 'Selora menghadirkan kecerdasan kecantikan dan kesehatan di bawah naungan SELEDOC.',
-        focus: 'Kecantikan · Kesehatan',
+        positioning: 'Kecerdasan Kecantikan & Kesehatan',
+        text: 'Teknologi analisis wajah berbasis AI untuk kesehatan kulit yang membantu memahami karakteristik kulit melalui wawasan yang terukur dan personal bagi setiap pengguna.',
+        visit: 'Kunjungi situs Selora',
+        personAlt: 'Seorang perempuan tersenyum sambil menyentuh wajahnya',
+        screenAlt: 'Dasbor hasil analisis kulit Selora di laptop',
+        sceneAlt: 'Potret perempuan menghadap kamera',
       },
       selfit: {
-        positioning: POSITIONING.selfit,
-        intro: 'SelFit+ menghadirkan kecerdasan wellness di bawah naungan SELEDOC.',
-        focus: 'Wellness',
+        positioning: 'Kecerdasan Kebugaran',
+        text: 'Platform kebugaran berbasis AI yang membantu pengguna mengenali indikator kesehatan dan menemukan panduan personal yang sesuai kebutuhan masing-masing.',
+        visit: 'Kunjungi situs SelFit+',
+        personAlt: 'Seorang perempuan berjaket biru menatap ke atas',
+        screenAlt: 'Laporan kebugaran SelFit+ di ponsel',
+        sceneAlt: 'Potret perempuan berjaket biru di dalam lingkaran cahaya',
       },
     },
     hero: {
-      status: 'Dalam pengembangan · Pengenalan produk',
-      kicker: 'Ekosistem Telemedisin & Kesehatan Digital Terintegrasi',
-      titleLead: 'Layanan Kesehatan,',
-      titleAccent: 'Terhubung Tanpa Batas.',
-      body: 'Kenali ekosistem kesehatan digital yang menyatukan kecerdasan kesehatan, wellness, kecantikan, dan telemedisin dalam satu visi.',
-      primary: 'Jelajahi Ekosistem Kami',
+      title: ['Layanan kesehatan,', 'terhubung tanpa batas.'],
+      body: 'Kenali ekosistem kesehatan digital yang menyatukan kecerdasan kesehatan, kebugaran, kecantikan, dan telemedisin dalam satu visi.',
+      primary: 'Jelajahi Ekosistem',
       secondary: 'Peluang Kemitraan',
-      phoneTitle: 'Konsultasi Dokter Online',
-      phoneSub: 'Telemedisin',
-      doctor: 'Dokter',
-      you: 'Anda',
-      hub: 'Ekosistem SELEDOC',
-      hubSub: '1 platform, 3 aplikasi',
+      under: 'Payung bagi tiga aplikasi',
+      photoAlt: 'Dokter berbincang dengan pasien di ruang konsultasi yang terang',
+      lifestyleAlt: 'Seorang pria tersenyum melihat ponselnya',
+    },
+    statement: {
+      text: 'SELEDOC adalah platform telemedisin{consult} dan konsultasi dokter online. Di bawah payungnya, tiga aplikasi membawa kecerdasan yang berbeda untuk kesehatan, kecantikan, dan {fitness}kebugaran Anda.',
+      status: 'Masih dalam pengembangan',
+      note: 'Fitur, ketersediaan, dan detail layanan akan diumumkan seiring perkembangan platform.',
     },
     ecosystem: {
-      kicker: '02 — Ekosistem',
-      title: 'Satu Ekosistem Kesehatan yang Saling Terhubung',
-      body: 'SELEDOC adalah platform induk yang menaungi Selica, Selora, dan SelFit+ dalam satu ekosistem kesehatan digital. Pilih salah satu untuk melihat tempatnya.',
-      hint: 'Arahkan atau ketuk tiap produk',
-      role: 'Peran dalam ekosistem',
-      core: 'Platform induk',
-      member: 'Di bawah naungan SELEDOC',
-      mapLabel: 'Peta ekosistem SELEDOC',
+      title: 'Satu payung untuk tiga aplikasi',
+      body: 'SELEDOC adalah platform induk yang menaungi Selica, Selora, dan SelFit+ dalam satu ekosistem kesehatan digital.',
+      sceneLabel: 'Payung SELEDOC menaungi Selica, Selora, dan SelFit+',
+      open: 'Lihat aplikasi',
     },
-    intelligence: {
-      kicker: '03 — Platform & Aplikasi',
-      title: 'Satu Platform, Tiga Kecerdasan',
-      body: 'SELEDOC adalah platform induk yang menaungi Selica, Selora, dan SelFit+. Setiap aplikasi membawa fokus kecerdasannya sendiri di bawah satu naungan.',
-      focus: 'Fokus',
-      parent: 'Platform induk',
-      houses: 'Menaungi tiga aplikasi',
-    },
-    connect: {
-      kicker: '04 — Cara Ekosistem Terhubung',
-      title: 'Dari Empat Identitas Menjadi Satu Pengalaman',
-      disclaimer: 'Ilustrasi konseptual tentang visi ekosistem — bukan gambaran arsitektur teknis.',
-      steps: [
-        {
-          title: 'Empat identitas',
-          body: 'Selica, Selora, SelFit+, dan SELEDOC masing-masing berdiri dengan fokusnya sendiri: kesehatan, kecantikan, wellness, dan telemedisin.',
-        },
-        {
-          title: 'Satu visi bersama',
-          body: 'Keempatnya dipertemukan dalam satu ekosistem dengan arah yang sama: kesehatan digital yang saling terhubung.',
-        },
-        {
-          title: 'Telemedisin di pusatnya',
-          body: 'SELEDOC berada di pusat ekosistem sebagai platform telemedisin dan konsultasi dokter online.',
-        },
-        {
-          title: 'Satu pengalaman yang terhubung',
-          body: 'Kecerdasan kesehatan, kecantikan, dan wellness berpadu dengan telemedisin dalam satu visi pengalaman kesehatan digital.',
-        },
-      ],
+    showcase: {
+      title: 'Kenali ketiga aplikasinya',
+      body: 'Setiap aplikasi punya fokus dan identitasnya sendiri, semuanya di bawah naungan SELEDOC.',
+      previous: 'Aplikasi sebelumnya',
+      next: 'Aplikasi berikutnya',
+      progress: 'Pilih aplikasi',
     },
     experience: {
-      kicker: '05 — Pengalaman Layanan Kesehatan',
-      title: 'Konsultasi Kesehatan, Dibayangkan Ulang untuk Era Digital',
-      body: 'SELEDOC sedang dikembangkan sebagai platform telemedisin dan konsultasi dokter online — arah ekosistem ini menuju pengalaman kesehatan digital yang modern.',
+      title: 'Konsultasi kesehatan, dibayangkan ulang untuk era digital',
+      body: 'SELEDOC sedang dikembangkan sebagai platform telemedisin dan konsultasi dokter online, arah ekosistem ini menuju pengalaman kesehatan digital yang modern.',
       pillars: [
         { title: 'Telemedisin', body: 'Layanan kesehatan jarak jauh sebagai inti platform SELEDOC.' },
         { title: 'Konsultasi dokter online', body: 'Arah utama pengalaman yang sedang dibangun.' },
-        { title: 'Bagian dari ekosistem', body: 'Berdiri bersama Selica, Selora, dan SelFit+ dalam satu visi.' },
+        { title: 'Payung ekosistem', body: 'Menaungi Selica, Selora, dan SelFit+ dalam satu visi.' },
       ],
-      statusTitle: 'Status: dalam pengembangan',
-      statusBody: 'Fitur, ketersediaan, dan detail layanan akan diumumkan seiring perkembangan platform.',
-      screenTitle: 'Ruang konsultasi',
-      screenDoctor: 'Dokter',
-      screenYou: 'Anda',
-      screenNote: 'Antarmuka ilustratif',
+      photoAlt: 'Dokter perempuan berjas putih berdiri di klinik yang terang',
     },
     individuals: {
-      kicker: '06 — Untuk Individu',
-      title: 'Kesehatan Digital yang Berpusat pada Anda',
-      body: 'Visi SELEDOC sederhana: pengalaman kesehatan digital yang terhubung, dengan telemedisin sebagai bagiannya — sehingga perhatian pada kesehatan, wellness, dan kecantikan berada dalam satu ekosistem.',
+      title: 'Kesehatan digital yang berpusat pada Anda',
+      body: 'Visi SELEDOC sederhana: pengalaman kesehatan digital yang terhubung, dengan telemedisin sebagai bagiannya, sehingga perhatian pada kesehatan, kebugaran, dan kecantikan berada dalam satu ekosistem.',
       points: [
         { title: 'Visi yang terhubung', body: 'Satu ekosistem yang menyatukan beberapa sisi kesehatan Anda.' },
         { title: 'Telemedisin sebagai peran SELEDOC', body: 'Konsultasi dokter online adalah arah yang sedang dikembangkan.' },
         { title: 'Potensi akses yang lebih dekat', body: 'Kesehatan digital membuka peluang layanan yang terasa lebih dekat.' },
       ],
       cta: 'Kenali SELEDOC',
-      you: 'Anda',
-      rings: ['Kesehatan', 'Kecantikan', 'Wellness', 'Telemedisin'],
+      homeAlt: 'Seorang perempuan menggunakan laptop di ruang tamu',
+      pairAlt: 'Dokter dan pasien melihat tablet bersama',
+    },
+    connect: {
+      title: ['Tiga kecerdasan,', 'satu payung.'],
+      steps: [
+        { title: 'Tiga keahlian', body: 'Selica, Selora, dan SelFit+ membawa fokusnya masing-masing: kesehatan, kecantikan, dan kebugaran.' },
+        { title: 'Satu arah', body: 'Ketiganya berada di bawah SELEDOC dengan arah yang sama: kesehatan digital yang saling terhubung.' },
+        { title: 'Telemedisin di pusatnya', body: 'SELEDOC menjadi platform induk untuk telemedisin dan konsultasi dokter online.' },
+        { title: 'Satu pengalaman', body: 'Semuanya berpadu dalam satu visi pengalaman kesehatan digital.' },
+      ],
     },
     business: {
-      kicker: '07 — Untuk Bisnis & Mitra',
-      title: 'Bangun Masa Depan Kesehatan yang Terhubung Bersama Kami',
+      title: 'Bangun masa depan kesehatan yang terhubung bersama kami',
       body: 'Bagi perusahaan, institusi, dan calon mitra, SELEDOC membuka ruang diskusi untuk menjajaki kolaborasi dalam ekosistem kesehatan digital yang sedang kami bangun.',
-      cards: [
+      tiles: [
         { title: 'Ekosistem kesehatan terhubung', body: 'Satu platform induk dengan tiga aplikasi.' },
         { title: 'Inovasi kesehatan digital', body: 'Telemedisin sebagai arah pengembangan platform.' },
-        { title: 'Visi ekosistem yang lebih luas', body: 'Kesehatan, kecantikan, wellness, dan telemedisin dalam satu arah.' },
+        { title: 'Visi ekosistem yang lebih luas', body: 'Kesehatan, kecantikan, kebugaran, dan telemedisin dalam satu arah.' },
         { title: 'Peluang kolaborasi', body: 'Terbuka untuk menjajaki kemungkinan kerja sama.' },
       ],
       cta: 'Diskusikan Kemitraan',
+      photoAlt: 'Dua tenaga kesehatan berdiskusi di depan laptop',
+    },
+    faq: {
+      title: 'Yang sering ditanyakan tentang SELEDOC',
+      items: [
+        {
+          question: 'Apa itu SELEDOC?',
+          answer: 'SELEDOC adalah platform telemedisin dan konsultasi dokter online yang menaungi tiga aplikasi: Selica, Selora, dan SelFit+.',
+        },
+        {
+          question: 'Apa hubungan SELEDOC dengan Selica, Selora, dan SelFit+?',
+          answer:
+            'SELEDOC adalah platform induknya. Di bawahnya, Selica membawa kecerdasan kesehatan, Selora membawa kecerdasan kecantikan dan kesehatan, dan SelFit+ membawa kecerdasan kebugaran.',
+        },
+        {
+          question: 'Apakah SELEDOC sudah bisa digunakan?',
+          answer:
+            'Belum. SELEDOC masih dalam tahap pengembangan. Fitur, ketersediaan, dan detail layanan akan diumumkan seiring perkembangan platform.',
+        },
+        {
+          question: 'Di mana saya bisa mengenal ketiga aplikasinya?',
+          answer: 'Selica, Selora, dan SelFit+ punya situs resmi masing-masing. Tautannya tersedia di bagian Aplikasi pada halaman ini.',
+        },
+        {
+          question: 'Siapa yang dapat menjajaki kemitraan?',
+          answer:
+            'Perusahaan, institusi, dan calon mitra yang tertarik berkolaborasi dalam ekosistem kesehatan digital ini. Kanal kontak resminya sedang disiapkan.',
+        },
+      ],
     },
     final: {
-      title: 'Mari Membangun Masa Depan Kesehatan yang Lebih Terhubung.',
+      title: 'Mari membangun masa depan kesehatan yang lebih terhubung',
       body: 'Kenali visi di balik SELEDOC dan jelajahi ekosistem kesehatan digital yang saling terhubung.',
       primary: 'Jelajahi Ekosistem',
       secondary: 'Diskusikan Kemitraan',
       pending: 'Kanal kontak resmi untuk kemitraan sedang disiapkan dan akan diumumkan segera.',
+      photoAlt: 'Dokter muda memegang tablet dan menatap ke depan sambil tersenyum',
     },
     footer: footer({
-      tagline:
-        'Menghubungkan kecerdasan kesehatan, wellness, kecantikan, dan telemedisin dalam satu ekosistem kesehatan digital.',
+      lang: 'id',
+      socials: ['Instagram Seleris', 'LinkedIn Seleris', 'TikTok Seleris'],
+      tagline: 'Menghubungkan kecerdasan kesehatan, kebugaran, kecantikan, dan telemedisin dalam satu ekosistem kesehatan digital.',
       companyLinks: ['Tentang', 'Syarat & Ketentuan', 'Kebijakan Privasi', 'Keamanan'],
       labels: {
         products: 'Produk',
@@ -241,13 +243,16 @@ export const CONTENT = {
         playStoreAlt: 'Unduh di Google Play',
       },
       disclaimer:
-        'Seluruh visual antarmuka di halaman ini merupakan ilustrasi konsep dan tidak mewakili fitur yang sudah tersedia.',
+        'SELEDOC masih dalam pengembangan. Foto orang di halaman ini bersifat ilustratif, dan tampilan aplikasi berasal dari situs resmi Selica, Selora, dan SelFit+.',
       copyright: '© 2023 Seleris Asia Pacific Technology. Seluruh hak cipta dilindungi',
     }),
   },
   en: {
     meta: {
-      title: 'SELEDOC — Integrated Telemedicine & Digital Healthcare Ecosystem',
+      title: 'SELEDOC: The Telemedicine Platform Behind Selica, Selora and SelFit+',
+      description:
+        'SELEDOC is a telemedicine and online doctor consultation platform, and the umbrella for Selica, Selora and SelFit+. Currently in development.',
+      locale: 'en_US',
     },
     ui: {
       skip: 'Skip to main content',
@@ -256,149 +261,153 @@ export const CONTENT = {
       closeMenu: 'Close menu',
       changeLanguage: 'Change language',
       backToTop: 'SELEDOC, back to top',
-      logoAlt: 'SELEDOC — AI Teleconsultation & Telemedicine',
-      concept: 'Concept visual',
-      inDevelopment: 'In development',
-      visitSite: 'Visit site',
+      logoAlt: 'SELEDOC logo',
       opensNewTab: '(opens in a new tab)',
     },
     nav: {
       items: [
         { href: '#ecosystem', label: 'Ecosystem' },
-        { href: '#intelligence', label: 'Products' },
+        { href: '#intelligence', label: 'Apps' },
         { href: '#experience', label: 'Telemedicine' },
         { href: '#individuals', label: 'For Individuals' },
         { href: '#partners', label: 'For Business' },
       ],
       cta: 'Discuss Partnership',
     },
-    products: {
-      seledoc: {
-        positioning: 'Telemedicine & Online Doctor Consultation',
-        intro: 'SELEDOC is the telemedicine and online doctor consultation platform that is home to Selica, Selora and SelFit+.',
-        focus: 'Telemedicine · Consultation',
-      },
+    apps: {
       selica: {
-        positioning: POSITIONING.selica,
-        intro: 'Selica brings healthcare intelligence under the SELEDOC umbrella.',
-        focus: 'Healthcare',
+        positioning: 'Healthcare Intelligence',
+        text: 'A health platform that automates the monitoring of users’ conditions and delivers preventive insights in real time.',
+        visit: 'Visit the Selica site',
+        personAlt: 'A man holding a phone in front of his face',
+        screenAlt: 'The Selica app shown on three phones',
+        sceneAlt: 'Two phones running the Selica app on a stone plinth',
       },
       selora: {
-        positioning: POSITIONING.selora,
-        intro: 'Selora brings beauty and health intelligence under the SELEDOC umbrella.',
-        focus: 'Beauty · Health',
+        positioning: 'Beauty & Health Intelligence',
+        text: 'AI-powered facial analysis technology for skin health that helps every user understand their skin characteristics through measurable, personalized insights.',
+        visit: 'Visit the Selora site',
+        personAlt: 'A smiling woman touching her face',
+        screenAlt: 'The Selora skin analysis dashboard on a laptop',
+        sceneAlt: 'Portrait of a woman facing the camera',
       },
       selfit: {
-        positioning: POSITIONING.selfit,
-        intro: 'SelFit+ brings wellness intelligence under the SELEDOC umbrella.',
-        focus: 'Wellness',
+        positioning: 'Wellness Intelligence',
+        text: 'An AI-powered wellness platform that helps users recognize their health indicators and find personal guidance tailored to their own needs.',
+        visit: 'Visit the SelFit+ site',
+        personAlt: 'A woman in a blue jacket looking up',
+        screenAlt: 'A SelFit+ wellness report on a phone',
+        sceneAlt: 'Portrait of a woman in a blue jacket inside a ring of light',
       },
     },
     hero: {
-      status: 'In development · Product introduction',
-      kicker: 'Integrated Telemedicine & Digital Healthcare Ecosystem',
-      titleLead: 'Healthcare,',
-      titleAccent: 'Connected Beyond Boundaries.',
+      title: ['Healthcare, connected', 'beyond boundaries.'],
       body: 'Discover a connected digital healthcare ecosystem bringing together healthcare intelligence, wellness, beauty, and telemedicine in one vision.',
-      primary: 'Explore Our Ecosystem',
+      primary: 'Explore the Ecosystem',
       secondary: 'Partnership Opportunities',
-      phoneTitle: 'Online Doctor Consultation',
-      phoneSub: 'Telemedicine',
-      doctor: 'Doctor',
-      you: 'You',
-      hub: 'SELEDOC Ecosystem',
-      hubSub: '1 platform, 3 apps',
+      under: 'An umbrella for three apps',
+      photoAlt: 'A doctor talking with a patient in a bright consultation room',
+      lifestyleAlt: 'A man smiling at his phone',
+    },
+    statement: {
+      text: 'SELEDOC is a telemedicine{consult} and online doctor consultation platform. Under its umbrella, three apps each bring a different intelligence to your health, beauty, and {fitness}wellness.',
+      status: 'Still in development',
+      note: 'Features, availability and service details will be announced as the platform progresses.',
     },
     ecosystem: {
-      kicker: '02 — Ecosystem',
-      title: 'A Connected Healthcare Ecosystem',
-      body: 'SELEDOC is the parent platform that is home to Selica, Selora and SelFit+ in one digital healthcare ecosystem. Select one to see its place within it.',
-      hint: 'Hover or tap each product',
-      role: 'Role in the ecosystem',
-      core: 'Parent platform',
-      member: 'Under the SELEDOC umbrella',
-      mapLabel: 'SELEDOC ecosystem map',
+      title: 'One umbrella for three apps',
+      body: 'SELEDOC is the parent platform that shelters Selica, Selora and SelFit+ in one digital healthcare ecosystem.',
+      sceneLabel: 'The SELEDOC umbrella sheltering Selica, Selora and SelFit+',
+      open: 'See the app',
     },
-    intelligence: {
-      kicker: '03 — Platform & Apps',
-      title: 'One Platform, Three Intelligences',
-      body: 'SELEDOC is the parent platform for Selica, Selora and SelFit+. Each app brings its own focus of intelligence under one roof.',
-      focus: 'Focus',
-      parent: 'Parent platform',
-      houses: 'Home to three apps',
-    },
-    connect: {
-      kicker: '04 — How the Ecosystem Connects',
-      title: 'From Four Identities to One Experience',
-      disclaimer: 'A conceptual illustration of the ecosystem vision — not a technical architecture.',
-      steps: [
-        {
-          title: 'Four identities',
-          body: 'Selica, Selora, SelFit+ and SELEDOC each stand with their own focus: healthcare, beauty, wellness and telemedicine.',
-        },
-        {
-          title: 'One shared vision',
-          body: 'All four are brought together in one ecosystem with a shared direction: connected digital healthcare.',
-        },
-        {
-          title: 'Telemedicine at the centre',
-          body: 'SELEDOC sits at the centre of the ecosystem as its telemedicine and online doctor consultation platform.',
-        },
-        {
-          title: 'One connected experience',
-          body: 'Healthcare, beauty and wellness intelligence come together with telemedicine in one vision of digital healthcare.',
-        },
-      ],
+    showcase: {
+      title: 'Meet the three apps',
+      body: 'Each app has its own focus and identity, all under the SELEDOC umbrella.',
+      previous: 'Previous app',
+      next: 'Next app',
+      progress: 'Choose an app',
     },
     experience: {
-      kicker: '05 — Healthcare Experience',
-      title: 'Healthcare Consultation, Reimagined for a Digital World',
-      body: 'SELEDOC is being developed as a telemedicine and online doctor consultation platform — the ecosystem’s direction toward a modern digital healthcare experience.',
+      title: 'Healthcare consultation, reimagined for a digital world',
+      body: 'SELEDOC is being developed as a telemedicine and online doctor consultation platform, the ecosystem’s direction toward a modern digital healthcare experience.',
       pillars: [
         { title: 'Telemedicine', body: 'Remote healthcare as the core of the SELEDOC platform.' },
         { title: 'Online doctor consultation', body: 'The primary direction of the experience being built.' },
-        { title: 'Part of an ecosystem', body: 'Standing alongside Selica, Selora and SelFit+ in one vision.' },
+        { title: 'The ecosystem’s umbrella', body: 'Sheltering Selica, Selora and SelFit+ in one vision.' },
       ],
-      statusTitle: 'Status: in development',
-      statusBody: 'Features, availability and service details will be announced as the platform progresses.',
-      screenTitle: 'Consultation room',
-      screenDoctor: 'Doctor',
-      screenYou: 'You',
-      screenNote: 'Illustrative interface',
+      photoAlt: 'A doctor in a white coat standing in a bright clinic',
     },
     individuals: {
-      kicker: '06 — For Individuals',
-      title: 'Digital Healthcare, Centred on You',
-      body: 'SELEDOC’s vision is simple: a connected digital healthcare experience with telemedicine as part of it — so attention to health, wellness and beauty lives within one ecosystem.',
+      title: 'Digital healthcare, centred on you',
+      body: 'SELEDOC’s vision is simple: a connected digital healthcare experience with telemedicine as part of it, so attention to health, wellness and beauty lives within one ecosystem.',
       points: [
         { title: 'A connected vision', body: 'One ecosystem bringing several sides of your health together.' },
         { title: 'Telemedicine as SELEDOC’s role', body: 'Online doctor consultation is the direction being developed.' },
         { title: 'The potential of closer access', body: 'Digital healthcare opens the possibility of care that feels closer.' },
       ],
       cta: 'Discover SELEDOC',
-      you: 'You',
-      rings: ['Healthcare', 'Beauty', 'Wellness', 'Telemedicine'],
+      homeAlt: 'A woman using a laptop in her living room',
+      pairAlt: 'A doctor and a patient looking at a tablet together',
+    },
+    connect: {
+      title: ['Three intelligences,', 'one umbrella.'],
+      steps: [
+        { title: 'Three areas of expertise', body: 'Selica, Selora and SelFit+ each bring their own focus: health, beauty and wellness.' },
+        { title: 'One direction', body: 'All three sit under SELEDOC with a shared direction: connected digital healthcare.' },
+        { title: 'Telemedicine at the centre', body: 'SELEDOC is the parent platform for telemedicine and online doctor consultation.' },
+        { title: 'One experience', body: 'Everything comes together in one vision of digital healthcare.' },
+      ],
     },
     business: {
-      kicker: '07 — For Business & Partners',
-      title: 'Shape the Future of Connected Healthcare With Us',
+      title: 'Shape the future of connected healthcare with us',
       body: 'For companies, institutions and prospective partners, SELEDOC opens the conversation on exploring collaboration within the digital healthcare ecosystem we are building.',
-      cards: [
+      tiles: [
         { title: 'Connected healthcare ecosystem', body: 'One parent platform with three apps.' },
         { title: 'Digital healthcare innovation', body: 'Telemedicine as the platform’s development direction.' },
         { title: 'A broader ecosystem vision', body: 'Healthcare, beauty, wellness and telemedicine in one direction.' },
         { title: 'Opportunities to collaborate', body: 'Open to exploring potential collaboration.' },
       ],
       cta: 'Discuss Partnership',
+      photoAlt: 'Two healthcare professionals talking in front of a laptop',
+    },
+    faq: {
+      title: 'What people ask about SELEDOC',
+      items: [
+        {
+          question: 'What is SELEDOC?',
+          answer: 'SELEDOC is a telemedicine and online doctor consultation platform that serves as the umbrella for three apps: Selica, Selora and SelFit+.',
+        },
+        {
+          question: 'How is SELEDOC related to Selica, Selora and SelFit+?',
+          answer:
+            'SELEDOC is their parent platform. Under it, Selica brings healthcare intelligence, Selora brings beauty and health intelligence, and SelFit+ brings wellness intelligence.',
+        },
+        {
+          question: 'Can I use SELEDOC now?',
+          answer: 'Not yet. SELEDOC is still in development. Features, availability and service details will be announced as the platform progresses.',
+        },
+        {
+          question: 'Where can I learn more about the three apps?',
+          answer: 'Selica, Selora and SelFit+ each have their own official site. You will find the links in the Apps section of this page.',
+        },
+        {
+          question: 'Who can explore a partnership?',
+          answer:
+            'Companies, institutions and prospective partners interested in collaborating within this digital healthcare ecosystem. The official contact channel is being prepared.',
+        },
+      ],
     },
     final: {
-      title: 'Let’s Build a More Connected Healthcare Future.',
+      title: 'Let’s build a more connected healthcare future',
       body: 'Discover the vision behind SELEDOC and explore a connected digital healthcare ecosystem.',
       primary: 'Explore the Ecosystem',
       secondary: 'Discuss Partnership',
       pending: 'The official partnership contact channel is being prepared and will be announced soon.',
+      photoAlt: 'A young doctor holding a tablet and smiling as she looks ahead',
     },
     footer: footer({
+      lang: 'en',
+      socials: ['Seleris on Instagram', 'Seleris on LinkedIn', 'Seleris on TikTok'],
       tagline: 'Connecting healthcare intelligence, wellness, beauty, and telemedicine in one digital healthcare ecosystem.',
       companyLinks: ['About', 'Terms', 'Privacy', 'Security'],
       labels: {
@@ -411,7 +420,7 @@ export const CONTENT = {
         playStoreAlt: 'Get it on Google Play',
       },
       disclaimer:
-        'All interface visuals on this page are concept illustrations and do not represent features that are currently available.',
+        'SELEDOC is still in development. Photos of people on this page are illustrative, and app screens come from the official Selica, Selora and SelFit+ sites.',
       copyright: '© 2023 Seleris Asia Pacific Technology. All rights reserved',
     }),
   },

@@ -17,13 +17,8 @@ export function SmoothScroll({ children }) {
   const stoppedRef = useRef(false)
 
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: easeOutExpo,
-      smoothWheel: true,
-      syncTouch: false,
-      respectReducedMotion: false,
-    })
+    if (prefersReducedMotion()) return
+    const lenis = new Lenis({ duration: 1.1, easing: easeOutExpo, smoothWheel: true, syncTouch: false })
     lenisRef.current = lenis
     if (stoppedRef.current) lenis.stop()
     lenis.on('scroll', ScrollTrigger.update)

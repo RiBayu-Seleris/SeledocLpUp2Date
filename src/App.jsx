@@ -1,44 +1,68 @@
-import { useEffect } from 'react'
-import { useContent } from './data/content'
+import { LazyMotion, MotionConfig } from 'framer-motion'
+import { useEffect, useLayoutEffect } from 'react'
 import { Footer } from './components/layout/Footer'
 import { SmoothScroll } from './components/layout/SmoothScroll'
 import { Navbar } from './components/navigation/Navbar'
+import { LensShapes } from './components/ornaments/Shapes'
 import { Business } from './components/sections/Business'
 import { Connect } from './components/sections/Connect'
-import { Ecosystem } from './components/sections/Ecosystem'
 import { Experience } from './components/sections/Experience'
+import { Faq } from './components/sections/Faq'
 import { FinalCta } from './components/sections/FinalCta'
 import { Hero } from './components/sections/Hero'
 import { Individuals } from './components/sections/Individuals'
-import { Intelligence } from './components/sections/Intelligence'
+import { Showcase } from './components/sections/Showcase'
+import { Statement } from './components/sections/Statement'
+import { Umbrella } from './components/sections/Umbrella'
+import { useContent } from './data/content'
+import { ScrollTrigger } from './utils/gsap'
+
+const loadFeatures = () => import('./utils/motionFeatures').then((module) => module.default)
 
 export default function App() {
   const { ui, meta } = useContent()
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.title = meta.title
-  }, [meta.title])
+    for (const [selector, value] of [
+      ['meta[name="description"]', meta.description],
+      ['meta[property="og:title"]', meta.title],
+      ['meta[property="og:description"]', meta.description],
+      ['meta[property="og:locale"]', meta.locale],
+    ]) {
+      document.querySelector(selector)?.setAttribute('content', value)
+    }
+  }, [meta])
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => ScrollTrigger.refresh())
+    return () => cancelAnimationFrame(frame)
+  }, [meta])
 
   return (
-    <SmoothScroll>
-      <a
-        href="#main"
-        className="sr-only z-[60] rounded-full bg-white px-4 py-2 text-[14px] font-semibold text-ink shadow-sm focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-      >
-        {ui.skip}
-      </a>
-      <Navbar />
-      <main id="main" tabIndex={-1}>
-        <Hero />
-        <Ecosystem />
-        <Intelligence />
-        <Connect />
-        <Experience />
-        <Individuals />
-        <Business />
-        <FinalCta />
-      </main>
-      <Footer />
-    </SmoothScroll>
+    <LazyMotion features={loadFeatures} strict>
+      <MotionConfig reducedMotion="user">
+        <SmoothScroll>
+          <a href="#main" className="skip-link">
+            {ui.skip}
+          </a>
+          <LensShapes />
+          <Navbar />
+          <main id="main" tabIndex={-1}>
+            <Hero />
+            <Statement />
+            <Umbrella />
+            <Showcase />
+            <Experience />
+            <Individuals />
+            <Connect />
+            <Business />
+            <Faq />
+            <FinalCta />
+          </main>
+          <Footer />
+        </SmoothScroll>
+      </MotionConfig>
+    </LazyMotion>
   )
 }

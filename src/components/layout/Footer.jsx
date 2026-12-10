@@ -15,7 +15,7 @@ const HEADING_CLASS = 'text-[24px] font-medium text-ink lg:text-[20px] xl:text-[
 const ICON_LINK_CLASS = `flex w-fit items-center gap-2 pt-3.5 text-[16px] whitespace-nowrap text-muted transition-colors duration-200 hover:text-ink xl:gap-2.5 xl:pt-4 xl:text-[18px] ${FOCUS}`
 const ACCENT_LINK = `text-royal transition-colors duration-200 hover:text-deep ${FOCUS}`
 const LABEL_CLASS = 'text-[14px] font-medium text-[#475569] xl:text-[16px]'
-const VALUE_CLASS = 'w-fit text-[14px] xl:text-[16px]'
+const VALUE_CLASS = 'w-fit -my-[3px] py-[3px] text-[14px] xl:text-[16px]'
 const GRID_CLASS = 'lg:grid-cols-[210px_258px_max-content_200px] xl:grid-cols-[320px_300px_max-content_200px]'
 const COMPANY_TILE_CLASS =
   'flex size-[26px] shrink-0 items-center justify-center rounded-[7px] bg-[#F3F4F6] text-[#6B7280] xl:size-[30px] xl:rounded-lg'

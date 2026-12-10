@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { CONTENT, SECTION_IDS, useContent } from '../../data/content'
 import { useActiveSection } from '../../hooks/useActiveSection'
@@ -49,7 +49,7 @@ export function Navbar() {
     <header data-solid={solid ? '' : undefined} className="nav-shell pointer-events-none fixed inset-x-0 top-0 z-50">
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             key="backdrop"
             aria-hidden="true"
             initial={{ opacity: 0 }}
@@ -62,15 +62,10 @@ export function Navbar() {
         )}
       </AnimatePresence>
 
-      <motion.div
-        initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease, delay: 0.15 }}
-        className="nav-bar pointer-events-auto"
-      >
+      <div className="nav-bar pointer-events-auto">
         <nav
           aria-label={ui.mainNav}
-          className="grid min-h-11 grid-cols-[1fr_auto] items-center gap-4 lg:min-h-12 lg:grid-cols-[1fr_auto_1fr] lg:gap-7"
+          className="grid min-h-11 grid-cols-[1fr_auto] items-center gap-2 min-[360px]:gap-4 lg:min-h-12 lg:grid-cols-[1fr_auto_1fr] xl:gap-7"
         >
           <SmartLink
             href={`#${SECTION_IDS.hero}`}
@@ -83,11 +78,11 @@ export function Navbar() {
               alt={ui.logoAlt}
               width={SELEDOC_LOGO.width}
               height={SELEDOC_LOGO.height}
-              className="h-7 w-auto max-w-none min-[360px]:h-8 sm:h-9 lg:h-10"
+              className="h-6 w-auto max-w-none min-[360px]:h-8 sm:h-9 xl:h-10"
             />
           </SmartLink>
 
-          <ul className="hidden items-center gap-6 lg:flex xl:gap-9">
+          <ul className="hidden items-center gap-[18px] lg:flex xl:gap-9">
             {nav.items.map((item) => {
               const current = item.href === `#${active}`
               return (
@@ -112,11 +107,11 @@ export function Navbar() {
             })}
           </ul>
 
-          <div className="flex items-center gap-2.5 justify-self-end">
+          <div className="flex items-center gap-1.5 justify-self-end min-[360px]:gap-2.5">
             <LanguageSwitch />
             <SmartLink
               href={`#${SECTION_IDS.partners}`}
-              className="btn btn-primary hidden !min-h-10 !px-5 !text-[14px] lg:inline-flex"
+              className="btn btn-primary hidden !min-h-10 !px-4 !text-[14px] whitespace-nowrap lg:inline-flex xl:!px-5"
             >
               {nav.cta}
             </SmartLink>
@@ -136,7 +131,7 @@ export function Navbar() {
 
         <AnimatePresence initial={false}>
           {open && (
-            <motion.div
+            <m.div
               id="mobile-menu"
               key="menu"
               initial={{ height: 0, opacity: 0 }}
@@ -147,7 +142,7 @@ export function Navbar() {
             >
               <ul className="mt-2 border-t border-line/80 pt-2">
                 {nav.items.map((item, index) => (
-                  <motion.li
+                  <m.li
                     key={item.href}
                     initial={{ opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -163,7 +158,7 @@ export function Navbar() {
                     >
                       {item.label}
                     </SmartLink>
-                  </motion.li>
+                  </m.li>
                 ))}
               </ul>
               <div className="mt-2 border-t border-line/80 pt-3 pb-2">
@@ -171,10 +166,10 @@ export function Navbar() {
                   {nav.cta}
                 </SmartLink>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
-      </motion.div>
+      </div>
     </header>
   )
 }

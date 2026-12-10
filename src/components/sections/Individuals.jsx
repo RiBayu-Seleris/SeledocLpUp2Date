@@ -1,64 +1,91 @@
 import { useRef } from 'react'
+import heart from '../../assets/glass/heart.webp'
+import homeSmall from '../../assets/photos/at-home-640.webp'
+import home from '../../assets/photos/at-home-1050.webp'
+import pair from '../../assets/photos/pair.webp'
 import { SECTION_IDS, useContent } from '../../data/content'
-import { useReveal } from '../animations/useReveal'
-import { CareRings } from '../ecosystem/CareRings'
-import { Icon } from '../ui/Icon'
+import { useMotion } from '../../hooks/useMotion'
+import { useLang } from '../../i18n/lang'
+import { gsap, MOTION_OK, WIDE } from '../../utils/gsap'
+import { GlassRing } from '../ornaments/Shapes'
 import { SmartLink } from '../ui/SmartLink'
-
-const POINT_ICONS = ['orbit', 'video', 'compass']
 
 export function Individuals() {
   const { individuals } = useContent()
+  const lang = useLang()
   const scope = useRef(null)
-  useReveal(scope)
+
+  useMotion(
+    scope,
+    (mm, q, root) => {
+      mm.add(MOTION_OK, () => {
+        gsap.fromTo(
+          q('[data-beat]'),
+          { strokeDasharray: 1, strokeDashoffset: 1 },
+          { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: q('[data-collage]')[0], start: 'top 70%', end: 'bottom 45%', scrub: 0.5 } },
+        )
+        gsap.from(q('[data-heart]'), { scale: 0.3, autoAlpha: 0, rotate: -24, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: q('[data-collage]')[0], start: 'top 62%', once: true } })
+        q('[data-point]').forEach((item) => {
+          gsap.from(item, { autoAlpha: 0, x: 44, duration: 1, scrollTrigger: { trigger: item, start: 'top 88%', once: true } })
+        })
+      })
+      mm.add(WIDE, () => {
+        const scrub = { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true }
+        gsap.fromTo(q('[data-home]'), { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: scrub })
+        gsap.fromTo(q('[data-pair]'), { y: 90 }, { y: -70, ease: 'none', scrollTrigger: scrub })
+        gsap.fromTo(q('[data-ring]'), { y: -60, rotate: -14 }, { y: 120, rotate: 18, ease: 'none', scrollTrigger: scrub })
+      })
+    },
+    [lang],
+  )
 
   return (
-    <section
-      id={SECTION_IDS.individuals}
-      ref={scope}
-      aria-labelledby="individuals-title"
-      className="relative overflow-hidden bg-white py-24 sm:py-28 lg:py-36"
-    >
-      <div className="shell grid items-center gap-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-16">
-        <div>
-          <p data-reveal className="kicker">
-            {individuals.kicker}
-          </p>
-          <h2 id="individuals-title" data-reveal className="display-2 mt-5 max-w-[560px] text-ink">
-            {individuals.title}
-          </h2>
-          <p data-reveal className="mt-5 max-w-[560px] text-[16px] leading-[1.75] text-body sm:text-[17px]">
-            {individuals.body}
-          </p>
-
-          <ol data-reveal-group className="mt-9 grid gap-3">
-            {individuals.points.map((point, index) => (
-              <li
-                data-reveal
-                key={point.title}
-                className="group flex gap-4 rounded-[18px] border border-line bg-ice/60 p-4.5 transition-colors duration-300 hover:border-[#bcd3f0] hover:bg-white"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-white text-royal ring-1 ring-line transition-colors duration-300 group-hover:bg-[linear-gradient(135deg,#16b9e2,#0a54ab)] group-hover:text-white group-hover:ring-transparent">
-                  <Icon name={POINT_ICONS[index]} size={19} />
-                </span>
-                <span>
-                  <span className="block text-[16px] font-semibold text-ink">{point.title}</span>
-                  <span className="mt-1 block text-[15px] leading-[1.6] text-body">{point.body}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-
-          <div data-reveal className="mt-9">
-            <SmartLink href={`#${SECTION_IDS.experience}`} className="btn btn-primary w-full sm:w-auto">
-              {individuals.cta}
-              <Icon name="arrowRight" size={18} className="btn-arrow" />
-            </SmartLink>
+    <section id={SECTION_IDS.individuals} ref={scope} aria-labelledby="individuals-title" className="individuals">
+      <div className="individuals-grid">
+        <div data-collage className="collage">
+          <div data-ring className="collage-ring">
+            <GlassRing className="h-full w-full" thickness={34} />
+          </div>
+          <div className="collage-home petal">
+            <img
+              data-home
+              src={home}
+              srcSet={`${homeSmall} 640w, ${home} 1050w`}
+              sizes="(min-width: 1024px) 52vw, 130vw"
+              alt={individuals.homeAlt}
+              width={1050}
+              height={700}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div data-pair className="collage-pair">
+            <img src={pair} alt={individuals.pairAlt} width={877} height={554} loading="lazy" decoding="async" />
+          </div>
+          <svg viewBox="0 0 900 160" fill="none" aria-hidden="true" className="collage-beat">
+            <path data-beat pathLength="1" d="M0 96H300l26-14 22 14h44l24-82 34 138 30-96 22 40h398" stroke="#16b9e2" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <div data-heart className="collage-heart">
+            <img src={heart} alt="" width={326} height={277} loading="lazy" decoding="async" className="float-slow block h-auto w-full" />
           </div>
         </div>
 
-        <div data-reveal>
-          <CareRings you={individuals.you} rings={individuals.rings} />
+        <div className="individuals-copy">
+          <h2 id="individuals-title" className="title">
+            {individuals.title}
+          </h2>
+          <p className="lede">{individuals.body}</p>
+          <ul>
+            {individuals.points.map((point) => (
+              <li key={point.title} data-point>
+                <h3>{point.title}</h3>
+                <p>{point.body}</p>
+              </li>
+            ))}
+          </ul>
+          <SmartLink href={`#${SECTION_IDS.experience}`} className="btn btn-primary">
+            {individuals.cta}
+          </SmartLink>
         </div>
       </div>
     </section>

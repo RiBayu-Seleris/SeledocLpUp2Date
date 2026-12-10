@@ -11,7 +11,3 @@ export function useMediaQuery(query, serverValue = false) {
     () => serverValue,
   )
 }
-
-export function useReducedMotion() {
-  return useMediaQuery('(prefers-reduced-motion: reduce)')
-}
