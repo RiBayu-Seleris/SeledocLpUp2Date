@@ -435,7 +435,7 @@ export function ProductArtSvg({ product, animate = true, className = '', style }
   )
 }
 
-export function ProductArt({ product, className = '', scale = 1, top = '40%', animate = true }) {
+export function ProductArt({ product, className = '', scale = 1, top = '40%', left = '50%', size = '112%', animate = true }) {
   return (
     <div
       className={`isolate overflow-hidden ${animate ? '' : 'art-still'} ${className}`}
@@ -445,8 +445,8 @@ export function ProductArt({ product, className = '', scale = 1, top = '40%', an
       <ProductArtSvg
         product={product}
         animate={animate}
-        className="absolute left-1/2 h-[112%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 transition-[scale] duration-700 ease-[var(--ease-out-soft)]"
-        style={{ top, scale }}
+        className="absolute w-auto max-w-none -translate-x-1/2 -translate-y-1/2 transition-[scale] duration-700 ease-[var(--ease-out-soft)]"
+        style={{ top, left, height: size, scale }}
       />
       <div className="art-grain pointer-events-none absolute inset-0" />
     </div>
