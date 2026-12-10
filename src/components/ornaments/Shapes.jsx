@@ -4,12 +4,6 @@ export function LensShapes() {
   return (
     <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">
       <defs>
-        <clipPath id="lens-wide" clipPathUnits="objectBoundingBox">
-          <path d="M0 .66C0 .39 .1 .275 .27 .27C.45 .265 .55 .05 .8 .02C.93 .005 1 .1 1 .22L1 .84C1 .95 .95 1 .87 1L.25 1C.09 1 0 .9 0 .66Z" />
-        </clipPath>
-        <clipPath id="lens-tall" clipPathUnits="objectBoundingBox">
-          <path d="M0 .5C0 .3 .13 .235 .32 .232C.58 .228 .68 .06 1 .04L1 .88C.96 .97 .86 1 .74 1L.24 1C.08 1 0 .9 0 .74Z" />
-        </clipPath>
         <clipPath id="petal" clipPathUnits="objectBoundingBox">
           <path d="M.02 .52C.03 .2 .3 .02 .62 .01C.86 0 .99 .1 .99 .3L.99 .62C.98 .86 .8 .99 .52 .99L.2 .99C.06 .98 .01 .8 .02 .52Z" />
         </clipPath>

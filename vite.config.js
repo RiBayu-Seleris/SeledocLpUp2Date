@@ -2,8 +2,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-const HERO_SIZES = '(min-width: 1024px) 78vw, 190vw'
-const HERO_IMAGES = ['clinic', 'clinic-doctor']
+const HERO_SIZES = '(min-width: 1024px) 62vw, 104vw'
 const HERO_FONTS = ['sora-latin-wght-normal', 'plus-jakarta-sans-latin-wght-normal']
 
 function preloadHero() {
@@ -16,20 +15,19 @@ function preloadHero() {
         const files = Object.keys(bundle ?? {})
         const find = (name, type) => files.find((file) => new RegExp(`/${name}-[\\w-]{8}\\.${type}$`).test(file))
         const fonts = HERO_FONTS.map((name) => find(name, 'woff2')).filter(Boolean)
-        const images = HERO_IMAGES.map((name) => [find(`${name}-1100`, 'webp'), find(`${name}-1738`, 'webp')]).filter(([small, large]) => small && large)
+        const [small, large, head] = ['hero-1032', 'hero-1754', 'hero-head'].map((name) => find(name, 'webp'))
+        if (!small || !large || !head) throw new Error('Aset hero untuk preload tidak ditemukan')
         return [
-          ...images.map(([small, large], index) => ({
+          {
             tag: 'link',
-            attrs: {
-              rel: 'preload',
-              as: 'image',
-              type: 'image/webp',
-              imagesrcset: `./${small} 1100w, ./${large} 1738w`,
-              imagesizes: HERO_SIZES,
-              ...(index === 0 ? { fetchpriority: 'high' } : {}),
-            },
+            attrs: { rel: 'preload', as: 'image', type: 'image/webp', imagesrcset: `./${small} 1032w, ./${large} 1754w`, imagesizes: HERO_SIZES, fetchpriority: 'high' },
             injectTo: 'head',
-          })),
+          },
+          {
+            tag: 'link',
+            attrs: { rel: 'preload', as: 'image', type: 'image/webp', href: `./${head}` },
+            injectTo: 'head',
+          },
           ...fonts.map((file) => ({
             tag: 'link',
             attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `./${file}`, crossorigin: true },
