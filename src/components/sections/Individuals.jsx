@@ -7,6 +7,7 @@ import { SECTION_IDS, useContent } from '../../data/content'
 import { useMotion } from '../../hooks/useMotion'
 import { useLang } from '../../i18n/lang'
 import { gsap, MOTION_OK, WIDE } from '../../utils/gsap'
+import { animateHeartbeat, Heartbeat } from '../ornaments/Heartbeat'
 import { GlassRing } from '../ornaments/Shapes'
 import { SmartLink } from '../ui/SmartLink'
 
@@ -14,20 +15,27 @@ export function Individuals() {
   const { individuals } = useContent()
   const lang = useLang()
   const scope = useRef(null)
+  const drawn = useRef(false)
 
   useMotion(
     scope,
     (mm, q, root) => {
       mm.add(MOTION_OK, () => {
-        gsap.fromTo(
-          q('[data-beat]'),
-          { strokeDasharray: 1, strokeDashoffset: 1 },
-          { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: q('[data-collage]')[0], start: 'top 70%', end: 'bottom 45%', scrub: 0.5 } },
-        )
-        gsap.from(q('[data-heart]'), { scale: 0.3, autoAlpha: 0, rotate: -24, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: q('[data-collage]')[0], start: 'top 62%', once: true } })
+        const collage = q('[data-collage]')[0]
+        gsap.from(q('[data-heart]'), { scale: 0.7, autoAlpha: 0, rotate: -14, duration: 1.5, ease: 'power3.out', scrollTrigger: { trigger: collage, start: 'top 58%', once: true } })
+        const restore = animateHeartbeat(q('[data-heartbeat]')[0], {
+          trigger: collage,
+          start: 'top 58%',
+          heart: q('[data-thump]'),
+          drawn: drawn.current,
+          onDrawn() {
+            drawn.current = true
+          },
+        })
         q('[data-point]').forEach((item) => {
           gsap.from(item, { autoAlpha: 0, x: 44, duration: 1, scrollTrigger: { trigger: item, start: 'top 88%', once: true } })
         })
+        return restore
       })
       mm.add(WIDE, () => {
         const scrub = { trigger: root, start: 'top bottom', end: 'bottom top', scrub: true }
@@ -62,11 +70,11 @@ export function Individuals() {
           <div data-pair className="collage-pair">
             <img src={pair} alt={individuals.pairAlt} width={877} height={554} loading="lazy" decoding="async" />
           </div>
-          <svg viewBox="0 0 900 160" fill="none" aria-hidden="true" className="collage-beat">
-            <path data-beat pathLength="1" d="M0 96H300l26-14 22 14h44l24-82 34 138 30-96 22 40h398" stroke="#16b9e2" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-          </svg>
+          <Heartbeat className="collage-beat" />
           <div data-heart className="collage-heart">
-            <img src={heart} alt="" width={326} height={277} loading="lazy" decoding="async" className="float-slow block h-auto w-full" />
+            <div data-thump>
+              <img src={heart} alt="" width={326} height={277} loading="lazy" decoding="async" className="float-slow block h-auto w-full" />
+            </div>
           </div>
         </div>
 

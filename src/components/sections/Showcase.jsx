@@ -39,7 +39,7 @@ function Arcs() {
       {[150, 230, 310, 390].map((r, i) => (
         <circle key={r} cx="400" cy="400" r={r} stroke="#12a386" strokeOpacity={0.34 - i * 0.06} strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
       ))}
-      <path d="M96 428h206l22-58 34 124 32-92 18 26h296" stroke="#12a386" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" pathLength="1" data-pulse />
+      <path d="M96 428h206l22-58 34 124 32-92 18 26h296" stroke="#12a386" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" data-pulse />
     </svg>
   )
 }
@@ -139,11 +139,19 @@ export function Showcase() {
             )
           })
         })
-        gsap.fromTo(
-          q('[data-pulse]'),
-          { strokeDasharray: 1, strokeDashoffset: 1 },
-          { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: pages[0], containerAnimation: slide, start: 'left 70%', end: 'left 0%', scrub: true } },
-        )
+        const pulse = q('[data-pulse]')[0]
+        const length = pulse.getTotalLength()
+        const pen = { at: 0 }
+        const draw = () => {
+          pulse.style.strokeDashoffset = (length - pen.at).toFixed(2)
+        }
+        pulse.style.strokeDasharray = `${length} ${length}`
+        draw()
+        gsap.to(pen, { at: length, ease: 'none', onUpdate: draw, scrollTrigger: { trigger: pages[0], containerAnimation: slide, start: 'left 70%', end: 'left 0%', scrub: true } })
+        return () => {
+          pulse.style.strokeDasharray = ''
+          pulse.style.strokeDashoffset = ''
+        }
       })
       mm.add(NARROW, () => {
         sheets().forEach((page) => {

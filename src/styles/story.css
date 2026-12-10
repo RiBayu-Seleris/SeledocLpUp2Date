@@ -125,10 +125,13 @@
 
   .collage-beat {
     position: absolute;
+    overflow: visible;
     top: 8%;
     left: 34%;
     width: 130%;
     height: 80px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 14%, #000 23%);
+    mask-image: linear-gradient(90deg, transparent 14%, #000 23%);
   }
 
   .individuals-copy {
@@ -630,6 +633,11 @@
   }
 
   @media (min-width: 40rem) {
+    .collage-beat {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
     .business-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

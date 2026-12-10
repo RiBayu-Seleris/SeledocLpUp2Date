@@ -2,80 +2,26 @@
   .statement {
     position: relative;
     overflow: clip;
-    padding-block: clamp(92px, 11vw, 168px) clamp(84px, 9vw, 136px);
+    padding-block: clamp(84px, 10vw, 150px) clamp(150px, 17vw, 270px);
     background: #fff;
   }
 
   .statement-waves {
     position: absolute;
-    inset: -6% -6% auto;
-    height: 112%;
-    -webkit-mask-image: linear-gradient(100deg, transparent 34%, #000 78%);
-    mask-image: linear-gradient(100deg, transparent 34%, #000 78%);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-mask-image: linear-gradient(transparent 10%, #000 56%, #000 84%, transparent);
+    mask-image: linear-gradient(transparent 10%, #000 56%, #000 84%, transparent);
   }
 
   .statement-text {
-    max-width: 1080px;
     font-family: var(--font-display);
     font-weight: 300;
-    font-size: clamp(1.56rem, 1rem + 2.1vw, 2.85rem);
-    line-height: 1.42;
+    font-size: clamp(1.42rem, 0.98rem + 1.72vw, 2.5rem);
+    line-height: 1.46;
     letter-spacing: -0.035em;
-    text-wrap: balance;
-  }
-
-  .statement-part {
-    white-space: nowrap;
-  }
-
-  .statement-media {
-    --open: 1;
-    display: inline-block;
-    height: 1.12em;
-    margin-inline: 0.24em;
-    clip-path: inset(0 calc((1 - var(--open)) * 50%) round var(--corner));
-    vertical-align: -0.2em;
-  }
-
-  .statement-media:first-child {
-    margin-left: 0;
-  }
-
-  .statement-media:last-child {
-    margin-right: 0;
-  }
-
-  .statement-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    scale: calc(1.5 - 0.5 * var(--open));
-  }
-
-  .statement-consult {
-    --corner: 0.56em 0.56em 0.56em 0.2em;
-    width: 2.5em;
-  }
-
-  .statement-fitness {
-    --corner: 0.2em 0.56em 0.56em 0.56em;
-    width: 2.2em;
-  }
-
-  .statement-note {
-    display: grid;
-    gap: 4px;
-    max-width: 400px;
-    margin: clamp(36px, 5vw, 68px) 0 0 auto;
-    padding-left: 22px;
-    border-left: 2px solid var(--color-cyan);
-    font-size: 15px;
-    color: var(--color-body);
-  }
-
-  .statement-note strong {
-    font-weight: 600;
-    color: var(--color-ink);
+    text-wrap: pretty;
   }
 
   .umbrella {

@@ -135,9 +135,7 @@ export const CONTENT = {
       call: { title: 'Konsultasi Online', note: 'Bersama Dokter' },
     },
     statement: {
-      text: 'SELEDOC adalah platform telemedisin{consult} dan konsultasi dokter online. Di bawah payungnya, tiga aplikasi membawa kecerdasan yang berbeda untuk kesehatan, kecantikan, dan {fitness}kebugaran Anda.',
-      status: 'Masih dalam pengembangan',
-      note: 'Fitur, ketersediaan, dan detail layanan akan diumumkan seiring perkembangan platform.',
+      text: 'SELEDOC adalah platform telemedisin dan konsultasi dokter online. Di bawah payungnya, tiga aplikasi membawa kecerdasan yang berbeda: Selica untuk kesehatan, Selora untuk kecantikan dan kesehatan kulit, serta SelFit+ untuk kebugaran Anda. Ketiganya bergerak ke satu arah, yaitu pengalaman kesehatan digital yang modern dan saling terhubung.',
     },
     ecosystem: {
       title: 'Satu payung untuk tiga aplikasi',
@@ -316,9 +314,7 @@ export const CONTENT = {
       call: { title: 'Online Consultation', note: 'With a Doctor' },
     },
     statement: {
-      text: 'SELEDOC is a telemedicine{consult} and online doctor consultation platform. Under its umbrella, three apps each bring a different intelligence to your health, beauty, and {fitness}wellness.',
-      status: 'Still in development',
-      note: 'Features, availability and service details will be announced as the platform progresses.',
+      text: 'SELEDOC is a telemedicine and online doctor consultation platform. Under its umbrella, three apps each bring a different intelligence: Selica for health, Selora for beauty and skin health, and SelFit+ for your wellness. All three move in one direction: a modern, connected digital healthcare experience.',
     },
     ecosystem: {
       title: 'One umbrella for three apps',
