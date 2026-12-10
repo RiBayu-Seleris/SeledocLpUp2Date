@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { ScrollTrigger } from '../experience/motion'
 
 export function useActiveSection(ids, enabled = true) {
   const [active, setActive] = useState('')
@@ -34,12 +33,10 @@ export function useActiveSection(ids, enabled = true) {
     measure()
     sections.forEach((section) => observer?.observe(section))
     observer?.observe(document.body)
-    ScrollTrigger.addEventListener('refresh', measure)
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', measure)
     return () => {
       observer?.disconnect()
-      ScrollTrigger.removeEventListener('refresh', measure)
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', measure)
       cancelAnimationFrame(frame)

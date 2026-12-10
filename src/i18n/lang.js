@@ -7,16 +7,18 @@ export const LANGUAGES = [
   { code: 'en', label: 'English', short: 'EN' },
 ]
 
+const pageLanguage = typeof document !== 'undefined' && document.documentElement.lang === 'en' ? 'en' : DEFAULT_LANG
 const STORAGE_KEY = 'seledoc_lp_language'
 
 function readInitialLang() {
   try {
     const fromUrl = new URLSearchParams(window.location.search).get('lang')
     if (fromUrl === 'en' || fromUrl === 'id') return fromUrl
+    if (pageLanguage === 'en') return 'en'
     const saved = localStorage.getItem(STORAGE_KEY)
     return saved === 'en' || saved === 'id' ? saved : DEFAULT_LANG
   } catch {
-    return DEFAULT_LANG
+    return pageLanguage
   }
 }
 
@@ -31,10 +33,10 @@ function applyDocumentLang(lang) {
 applyDocumentLang(current)
 
 export function setLang(lang) {
-  if (lang === current) return
+  if (lang === current || !LANGUAGES.some(({ code }) => code === lang)) return
   current = lang
   const url = new URL(window.location.href)
-  if (url.searchParams.has('lang')) {
+  if (pageLanguage === 'en' || url.searchParams.has('lang')) {
     url.searchParams.set('lang', lang)
     window.history.replaceState(window.history.state, '', url)
   }

@@ -1,27 +1,25 @@
 import { useContent } from '../../data/content'
+import collaboration from '../../assets/editorial/collaboration.webp'
 import { Icon } from '../ui/Icon'
 import { PartnershipLink } from '../ui/PartnershipLink'
 
 export function Business() {
-  const { business } = useContent()
+  const { partners, ui } = useContent()
 
   return (
-    <section id="partners" className="business section-space" aria-labelledby="partners-title" tabIndex={-1}>
-      <div className="shell business-layout">
-        <div className="business-copy" data-aos="fade-up">
-          <p className="eyebrow">{business.kicker}</p>
-          <h2 id="partners-title">{business.title}</h2>
-          <p className="lede">{business.body}</p>
-          <PartnershipLink className="button button-light">{business.cta}<Icon name="arrowUpRight" size={17} /></PartnershipLink>
+    <section id="partners" className="partners section-space" tabIndex={-1} aria-labelledby="partners-title">
+      <div className="shell editorial-layout">
+        <div className="editorial-copy">
+          <p className="eyebrow">{partners.label}</p>
+          <h2 id="partners-title">{partners.title}</h2>
+          <p className="lede">{partners.body}</p>
+          <ul className="partner-topics">{partners.topics.map((item) => <li key={item}><Icon name="building" size={15} />{item}</li>)}</ul>
+          <PartnershipLink className="button button-primary">{ui.partner}<Icon name="arrowUpRight" size={16} /></PartnershipLink>
         </div>
-        <ul className="business-list">
-          {business.topics.map(({ title, body, icon }) => (
-            <li key={title}>
-              <span className="business-icon"><Icon name={icon} size={20} /></span>
-              <div><h3>{title}</h3><p>{body}</p></div>
-            </li>
-          ))}
-        </ul>
+        <figure className="editorial-photo">
+          <img src={collaboration} loading="lazy" decoding="async" width="1050" height="700" alt={partners.alt} />
+          <figcaption className="image-note">{ui.illustration}</figcaption>
+        </figure>
       </div>
     </section>
   )

@@ -13,7 +13,7 @@ const NAV_IDS = CONTENT.id.nav.items.map(({ href }) => href.slice(1))
 
 export function Navbar() {
   const { nav, ui } = useContent()
-  const scrolled = useScrolledPast(40, 20)
+  const scrolled = useScrolledPast(50, 32)
   const reduced = useReducedMotion()
   const active = useActiveSection(NAV_IDS)
   const [open, setOpen] = useState(false)
@@ -60,7 +60,7 @@ export function Navbar() {
         className="site-nav"
         aria-label={ui.mainNav}
         initial={false}
-        animate={{ '--nav-max': scrolled ? 1080 : 1304, '--nav-at': scrolled ? 1 : 0 }}
+        animate={{ '--nav-at': scrolled ? 1 : 0 }}
         transition={{ duration: reduced ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}
       >
         <SmartLink href="#top" className="nav-brand" aria-label={ui.backToTop} onNavigate={() => setOpen(false)}>
