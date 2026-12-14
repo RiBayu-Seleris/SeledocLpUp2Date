@@ -1,4 +1,4 @@
-import { AnimatePresence, m } from 'framer-motion'
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { CONTENT, SECTION_IDS, useContent } from '../../data/content'
 import { useActiveSection } from '../../hooks/useActiveSection'
@@ -11,12 +11,14 @@ import { LanguageSwitch } from './LanguageSwitch'
 
 const ease = [0.22, 1, 0.36, 1]
 const NAV_IDS = CONTENT.id.nav.items.map((item) => item.href.slice(1))
+const CTA_FILL = 'bg-[linear-gradient(110deg,#0a54ab,#0b84df)]'
 
 export function Navbar() {
-  const scrolled = useScrolledPast(50, 24)
   const { nav, ui } = useContent()
+  const scrolled = useScrolledPast(50, 24)
   const [open, setOpen] = useState(false)
   const toggle = useRef(null)
+  const reduced = useReducedMotion()
   const { stop, start } = useSmoothScroll()
   const solid = scrolled || open
   const active = useActiveSection(NAV_IDS)
@@ -55,7 +57,7 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: reduced ? 0 : 0.25 }}
             onClick={close}
             className="pointer-events-auto fixed inset-0 -z-10 bg-deep/25 backdrop-blur-[2px] lg:hidden"
           />
@@ -63,26 +65,18 @@ export function Navbar() {
       </AnimatePresence>
 
       <div className="nav-bar pointer-events-auto">
-        <nav
-          aria-label={ui.mainNav}
-          className="grid min-h-11 grid-cols-[1fr_auto] items-center gap-2 min-[360px]:gap-4 lg:min-h-12 lg:grid-cols-[1fr_auto_1fr] xl:gap-7"
-        >
-          <SmartLink
-            href={`#${SECTION_IDS.hero}`}
-            onNavigate={close}
-            className="flex min-h-11 items-center justify-self-start rounded-md"
-            aria-label={ui.backToTop}
-          >
+        <nav aria-label={ui.mainNav} className="grid min-h-11 grid-cols-[1fr_auto] items-center gap-4 lg:min-h-14 lg:grid-cols-[auto_1fr_auto] lg:gap-3 min-[75rem]:grid-cols-[1fr_auto_1fr] min-[75rem]:gap-4">
+          <SmartLink href={`#${SECTION_IDS.hero}`} onNavigate={close} className="flex items-center justify-self-start rounded-md" aria-label={ui.backToTop}>
             <img
               src={SELEDOC_LOGO.src}
               alt={ui.logoAlt}
               width={SELEDOC_LOGO.width}
               height={SELEDOC_LOGO.height}
-              className="h-6 w-auto max-w-none min-[360px]:h-8 sm:h-9 xl:h-10"
+              className="h-7 w-auto max-w-none min-[360px]:h-9 min-[75rem]:h-[43px]"
             />
           </SmartLink>
 
-          <ul className="hidden items-center gap-[18px] lg:flex xl:gap-9">
+          <ul className="hidden items-center gap-3 lg:flex lg:justify-self-center min-[66rem]:gap-4 min-[75rem]:gap-7 xl:gap-11">
             {nav.items.map((item) => {
               const current = item.href === `#${active}`
               return (
@@ -90,16 +84,12 @@ export function Navbar() {
                   <SmartLink
                     href={item.href}
                     aria-current={current ? 'location' : undefined}
-                    className={`group relative block py-2 text-[14px] leading-5 whitespace-nowrap transition-colors duration-300 xl:text-[15px] ${
-                      current ? 'font-semibold text-royal' : 'font-medium text-[#434a5e] hover:text-ink'
-                    }`}
+                    className={`group relative block py-2 text-[14px] leading-5 font-medium whitespace-nowrap transition-colors duration-300 hover:text-ink min-[75rem]:text-[15px] ${current ? 'text-ink' : 'text-body'}`}
                   >
                     {item.label}
                     <span
                       aria-hidden="true"
-                      className={`absolute inset-x-0 -bottom-0.5 h-[2px] origin-left rounded-full bg-[linear-gradient(90deg,#16b9e2,#0a54ab)] transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-x-100 ${
-                        current ? 'scale-x-100' : 'scale-x-0'
-                      }`}
+                      className={`absolute inset-x-0 bottom-1 h-px origin-left bg-royal transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-x-100 ${current ? 'scale-x-100' : 'scale-x-0'}`}
                     />
                   </SmartLink>
                 </li>
@@ -107,22 +97,32 @@ export function Navbar() {
             })}
           </ul>
 
-          <div className="flex items-center gap-1.5 justify-self-end min-[360px]:gap-2.5">
+          <div className="flex items-center gap-2.5 justify-self-end sm:gap-3">
             <LanguageSwitch />
             <SmartLink
               href={`#${SECTION_IDS.partners}`}
-              className="btn btn-primary hidden !min-h-10 !px-4 !text-[14px] whitespace-nowrap lg:inline-flex xl:!px-5"
+              className={`group relative hidden h-10 items-center gap-2 overflow-hidden rounded-[8px] ${CTA_FILL} px-3.5 text-[14px] font-medium whitespace-nowrap text-white shadow-[0_10px_22px_-14px_rgb(10_84_171/0.9)] transition-transform duration-300 active:scale-[0.97] lg:inline-flex xl:h-11 xl:px-4 xl:text-[15px]`}
             >
-              {nav.cta}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/25 opacity-0 transition-[left,opacity] duration-700 group-hover:left-[120%] group-hover:opacity-100"
+              />
+              <span className="relative">{nav.cta}</span>
+              <Icon
+                name="arrowUpRight"
+                size={14}
+                strokeWidth={2}
+                className="relative transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
             </SmartLink>
             <button
               ref={toggle}
               type="button"
               onClick={() => setOpen((value) => !value)}
               aria-expanded={open}
-              aria-controls="mobile-menu"
+              aria-controls={open ? 'mobile-menu' : undefined}
               aria-label={open ? ui.closeMenu : ui.openMenu}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-[#dedede] bg-white text-ink shadow-sm transition-colors hover:bg-frost lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#dedede] bg-white text-ink shadow-[0_1px_3px_rgb(12_45_70/0.08)] transition-colors hover:bg-[#edf6fd] lg:hidden"
             >
               <Icon name={open ? 'close' : 'menu'} size={20} />
             </button>
@@ -137,33 +137,41 @@ export function Navbar() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.35, ease }}
-              className="overflow-hidden lg:hidden"
+              transition={{ duration: reduced ? 0 : 0.35, ease }}
+              data-lenis-prevent
+              className="mobile-menu overflow-hidden lg:hidden"
             >
               <ul className="mt-2 border-t border-line/80 pt-2">
-                {nav.items.map((item, index) => (
-                  <m.li
-                    key={item.href}
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.04 * index + 0.06, duration: 0.3 }}
-                  >
-                    <SmartLink
-                      href={item.href}
-                      onNavigate={close}
-                      aria-current={item.href === `#${active}` ? 'location' : undefined}
-                      className={`flex min-h-12 items-center rounded-[10px] px-2 text-[16px] font-medium transition-colors hover:bg-frost ${
-                        item.href === `#${active}` ? 'text-royal' : 'text-ink'
-                      }`}
+                {nav.items.map((item, index) => {
+                  const current = item.href === `#${active}`
+                  return (
+                    <m.li
+                      key={item.href}
+                      initial={{ opacity: 0, x: -8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={reduced ? { duration: 0 } : { delay: 0.04 * index + 0.06, duration: 0.3 }}
                     >
-                      {item.label}
-                    </SmartLink>
-                  </m.li>
-                ))}
+                      <SmartLink
+                        href={item.href}
+                        onNavigate={close}
+                        aria-current={current ? 'location' : undefined}
+                        className={`flex items-center justify-between rounded-[10px] px-2 py-3 text-[16px] font-medium transition-colors hover:bg-[#eef6fc] ${current ? 'text-royal' : 'text-ink'}`}
+                      >
+                        {item.label}
+                        <Icon name="arrowUpRight" size={14} className="text-muted" />
+                      </SmartLink>
+                    </m.li>
+                  )
+                })}
               </ul>
-              <div className="mt-2 border-t border-line/80 pt-3 pb-2">
-                <SmartLink href={`#${SECTION_IDS.partners}`} onNavigate={close} className="btn btn-primary w-full">
+              <div className="mt-2 border-t border-line/80 pt-3 pb-1">
+                <SmartLink
+                  href={`#${SECTION_IDS.partners}`}
+                  onNavigate={close}
+                  className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-[10px] ${CTA_FILL} text-[15px] font-medium text-white`}
+                >
                   {nav.cta}
+                  <Icon name="arrowUpRight" size={14} strokeWidth={2} />
                 </SmartLink>
               </div>
             </m.div>

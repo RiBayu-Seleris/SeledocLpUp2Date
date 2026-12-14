@@ -1,221 +1,214 @@
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import phones from '../../assets/apps/selica-phones.webp'
-import stand from '../../assets/apps/selica-scene.webp'
-import dashboard from '../../assets/apps/selora-dashboard.webp'
-import report from '../../assets/apps/selfit-report.webp'
-import ring from '../../assets/apps/selfit-ring.webp'
-import scan from '../../assets/apps/selfit-scan.webp'
-import selfitFront from '../../assets/people/selfit-front.webp'
-import seloraFront from '../../assets/people/selora-front.webp'
+import selicaLeft from '../../assets/design/showcase/selica-kiri.webp'
+import selicaCenter from '../../assets/design/showcase/selica-tengah.webp'
+import selicaRight from '../../assets/design/showcase/selica-kanan.webp'
+import seloraLeft from '../../assets/design/showcase/selora-kiri.webp'
+import seloraCenter from '../../assets/design/showcase/selora-tengah.webp'
+import seloraRight from '../../assets/design/showcase/selora-kanan.webp'
+import selfitLeft from '../../assets/design/showcase/selfit-kiri.webp'
+import selfitCenter from '../../assets/design/showcase/selfit-tengah.webp'
+import selfitRight from '../../assets/design/showcase/selfit-kanan.webp'
 import { SECTION_IDS, useContent } from '../../data/content'
 import { APPS, PRODUCTS } from '../../data/ecosystem'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { useMotion } from '../../hooks/useMotion'
+import { useReveal } from '../../hooks/useReveal'
 import { useSmoothScroll } from '../../hooks/useSmoothScroll'
-import { useLang } from '../../i18n/lang'
-import { gsap, NARROW, ScrollTrigger, STAGED } from '../../utils/gsap'
+import { ScrollTrigger, STAGED } from '../../utils/gsap'
 import { registerAnchor } from '../../utils/layout'
 import { Icon } from '../ui/Icon'
 import { ProductLogo } from '../ui/ProductLogo'
-
-function Copy({ app, copy, ui }) {
-  return (
-    <div className="sheet-copy">
-      <ProductLogo product={app} size={40} />
-      <h3>{copy.positioning}</h3>
-      <p>{copy.text}</p>
-      <a href={PRODUCTS[app].url} target="_blank" rel="noopener noreferrer" className="link">
-        {copy.visit}
-        <Icon name="arrowUpRight" size={16} />
-        <span className="sr-only">{ui.opensNewTab}</span>
-      </a>
-    </div>
-  )
-}
-
-function Arcs() {
-  return (
-    <svg viewBox="0 0 800 800" fill="none" aria-hidden="true" className="selica-arcs">
-      {[150, 230, 310, 390].map((r, i) => (
-        <circle key={r} cx="400" cy="400" r={r} stroke="#12a386" strokeOpacity={0.34 - i * 0.06} strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-      ))}
-      <path d="M96 428h206l22-58 34 124 32-92 18 26h296" stroke="#12a386" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" data-pulse />
-    </svg>
-  )
-}
-
-function Layer({ src, alt = '', width, height, className, shift }) {
-  return (
-    <div className={`layer ${className}`} style={{ aspectRatio: `${width} / ${height}` }}>
-      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" data-shift={shift} />
-    </div>
-  )
-}
+import { AccentText } from '../ui/SectionText'
+import { SmartLink } from '../ui/SmartLink'
 
 const SCENES = {
-  selica: (copy) => (
-    <>
-      <Arcs />
-      <Layer src={stand} alt={copy.sceneAlt} width={900} height={675} className="selica-stand petal" />
-      <Layer src={phones} alt={copy.screenAlt} width={1200} height={923} className="selica-phones" shift="6" />
-    </>
-  ),
-  selora: (copy) => (
-    <>
-      <span aria-hidden="true" className="selora-halo" />
-      <Layer src={seloraFront} alt={copy.sceneAlt} width={1138} height={1100} className="selora-woman" shift="-4" />
-      <Layer src={dashboard} alt={copy.screenAlt} width={1200} height={800} className="selora-laptop" shift="12" />
-    </>
-  ),
-  selfit: (copy) => (
-    <>
-      <span aria-hidden="true" className="selfit-ring" style={{ backgroundImage: `url(${ring})` }} />
-      <Layer src={scan} width={255} height={499} className="selfit-scan" shift="-22" />
-      <Layer src={selfitFront} alt={copy.sceneAlt} width={1000} height={1000} className="selfit-woman" shift="4" />
-      <Layer src={report} alt={copy.screenAlt} width={406} height={811} className="selfit-report" shift="20" />
-    </>
-  ),
+  selica: { height: 922, layers: [selicaLeft, selicaRight, selicaCenter] },
+  selora: { height: 911, layers: [seloraLeft, seloraRight, seloraCenter] },
+  selfit: { height: 911, layers: [selfitLeft, selfitRight, selfitCenter] },
+}
+
+const number = (index) => String(index + 1).padStart(2, '0')
+
+function appFromHash() {
+  return APPS.find((app) => window.location.hash === `#app-${app}`)
+}
+
+function ProductPhones({ app, label }) {
+  const reduce = useReducedMotion()
+  const { layers, height } = SCENES[app]
+
+  return (
+    <div className="showcase-art" role="img" aria-label={label}>
+      <AnimatePresence initial={false}>
+        <m.div
+          key={app}
+          className="showcase-phones"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: reduce ? 0 : 0.32 }}
+        >
+          {layers.map((layer, index) => (
+            <m.img
+              key={layer}
+              src={layer}
+              alt=""
+              width="1500"
+              height={height}
+              loading="lazy"
+              decoding="async"
+              initial={reduce ? false : { x: [-22, 22, 0][index], y: 10 }}
+              animate={{ x: 0, y: 0 }}
+              transition={{ duration: reduce ? 0 : 0.48, delay: reduce ? 0 : index * 0.035 }}
+            />
+          ))}
+        </m.div>
+      </AnimatePresence>
+    </div>
+  )
 }
 
 export function Showcase() {
-  const { showcase, apps, ui } = useContent()
-  const lang = useLang()
-  const staged = useMediaQuery(STAGED)
-  const { scrollTo } = useSmoothScroll()
   const scope = useRef(null)
-  const view = useRef(null)
-  const track = useRef(null)
-  const [active, setActive] = useState(-1)
+  const tabs = useRef([])
+  const { showcase, apps } = useContent()
+  const [app, setApp] = useState(() => appFromHash() ?? APPS[0])
+  const selected = APPS.indexOf(app)
+  const staged = useMediaQuery(STAGED)
+  const steering = useRef(false)
+  const release = useRef(0)
+  const { scrollTo } = useSmoothScroll()
+  useReveal(scope)
 
-  const sheets = () => Array.from(track.current?.querySelectorAll('[data-sheet]') ?? [])
-  const travel = () => Math.max(0, track.current.scrollWidth - window.innerWidth)
-  const sheetTop = (index) => {
-    const sheet = sheets()[index]
-    const start = scope.current.getBoundingClientRect().top + window.scrollY
-    return start + Math.min(travel(), Math.max(0, sheet.offsetLeft - window.innerWidth * 0.07))
+  const stepTop = (index) => {
+    const root = scope.current
+    const travel = root.offsetHeight - window.innerHeight
+    return root.getBoundingClientRect().top + window.scrollY + travel * ((index + 0.5) / APPS.length)
   }
 
+  useMotion(scope, (media, select, root) => {
+    media.add(STAGED, () => {
+      ScrollTrigger.create({
+        trigger: root,
+        start: 'top top',
+        end: 'bottom bottom',
+        onUpdate(self) {
+          if (steering.current) return
+          const next = APPS[Math.min(APPS.length - 1, Math.floor(self.progress * APPS.length))]
+          setApp((current) => (current === next ? current : next))
+        },
+      })
+    })
+  })
+
   useLayoutEffect(() => {
-    const section = scope.current
-    if (!staged) {
-      section.style.removeProperty('--travel')
-      return
-    }
-    const fit = () => section.style.setProperty('--travel', `${travel()}px`)
-    fit()
-    ScrollTrigger.addEventListener('refreshInit', fit)
-    return () => ScrollTrigger.removeEventListener('refreshInit', fit)
-  }, [staged, lang])
-
-  useMotion(
-    scope,
-    (mm, q, root) => {
-      mm.add(STAGED, () => {
-        const pages = sheets()
-        const slide = gsap.to(track.current, {
-          x: () => -travel(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: root,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: true,
-            invalidateOnRefresh: true,
-            onUpdate(self) {
-              root.style.setProperty('--progress', self.progress.toFixed(4))
-              const edge = self.progress * travel() + window.innerWidth * 0.5
-              const index = pages.reduce((found, page, i) => (page.offsetLeft <= edge ? i : found), -1)
-              setActive((current) => (current === index ? current : index))
-            },
-          },
-        })
-        pages.forEach((page) => {
-          page.querySelectorAll('[data-shift]').forEach((node) => {
-            const amount = Number(node.dataset.shift)
-            gsap.fromTo(
-              node,
-              { xPercent: amount },
-              { xPercent: -amount, ease: 'none', scrollTrigger: { trigger: page, containerAnimation: slide, start: 'left right', end: 'right left', scrub: true } },
-            )
-          })
-        })
-        const pulse = q('[data-pulse]')[0]
-        const length = pulse.getTotalLength()
-        const pen = { at: 0 }
-        const draw = () => {
-          pulse.style.strokeDashoffset = (length - pen.at).toFixed(2)
-        }
-        pulse.style.strokeDasharray = `${length} ${length}`
-        draw()
-        gsap.to(pen, { at: length, ease: 'none', onUpdate: draw, scrollTrigger: { trigger: pages[0], containerAnimation: slide, start: 'left 70%', end: 'left 0%', scrub: true } })
-        return () => {
-          pulse.style.strokeDasharray = ''
-          pulse.style.strokeDashoffset = ''
-        }
-      })
-      mm.add(NARROW, () => {
-        sheets().forEach((page) => {
-          const shot = page.querySelector('.sheet-scene')
-          gsap.from(shot, { y: 60, autoAlpha: 0, duration: 1.1, scrollTrigger: { trigger: shot, start: 'top 84%', once: true } })
-        })
-      })
-    },
-    [lang],
-  )
-
-  useEffect(() => {
     if (!staged) return
-    const releases = APPS.map((key, index) => registerAnchor(`app-${key}`, () => sheetTop(index)))
+    const releases = APPS.map((key, index) => registerAnchor(`app-${key}`, () => stepTop(index)))
     return () => releases.forEach((release) => release())
   }, [staged])
 
-  const show = (index) => scrollTo(sheetTop(Math.min(APPS.length - 1, Math.max(0, index))), { duration: 1.1 })
+  useEffect(() => {
+    const update = () => {
+      const next = appFromHash()
+      if (next) setApp(next)
+    }
+    window.addEventListener('hashchange', update)
+    return () => window.removeEventListener('hashchange', update)
+  }, [])
 
-  const onFocus = (event) => {
+  const choose = (next) => {
+    setApp(next)
+    if (appFromHash()) history.replaceState(history.state, '', `#app-${next}`)
     if (!staged) return
-    view.current.scrollLeft = 0
-    const index = sheets().findIndex((sheet) => sheet.contains(event.target))
-    if (index >= 0 && index !== active && event.target.matches(':focus-visible')) show(index)
+    const unlock = () => {
+      clearTimeout(release.current)
+      steering.current = false
+    }
+    steering.current = true
+    clearTimeout(release.current)
+    release.current = setTimeout(unlock, 1200)
+    scrollTo(stepTop(APPS.indexOf(next)), { duration: 0.9, onComplete: unlock })
+  }
+
+  const onKey = (event) => {
+    let next
+    switch (event.key) {
+      case 'ArrowDown':
+      case 'ArrowRight':
+        next = (selected + 1) % APPS.length
+        break
+      case 'ArrowUp':
+      case 'ArrowLeft':
+        next = (selected + APPS.length - 1) % APPS.length
+        break
+      case 'Home':
+        next = 0
+        break
+      case 'End':
+        next = APPS.length - 1
+        break
+      default:
+        return
+    }
+    event.preventDefault()
+    choose(APPS[next])
+    tabs.current[next]?.focus()
   }
 
   return (
-    <section id={SECTION_IDS.intelligence} ref={scope} aria-labelledby="showcase-title" data-staged={staged || undefined} data-anchor-offset={staged ? 0 : undefined} className="showcase">
-      <div ref={view} className="showcase-view">
-        <div ref={track} className="showcase-track" onFocus={onFocus}>
-          <header className="showcase-intro">
-            <h2 id="showcase-title" className="title">
-              {showcase.title}
-            </h2>
-            <p className="lede">{showcase.body}</p>
-          </header>
-          {APPS.map((key) => (
-            <article key={key} id={`app-${key}`} data-sheet data-anchor-offset="60" className={`sheet sheet-${key}`}>
-              <div className="sheet-scene">{SCENES[key](apps[key])}</div>
-              <Copy app={key} copy={apps[key]} ui={ui} />
-            </article>
-          ))}
+    <section ref={scope} id={SECTION_IDS.intelligence} aria-labelledby="showcase-title" className="showcase" data-app={app} data-staged={staged || undefined}>
+      {APPS.map((key) => <span key={key} id={`app-${key}`} className="showcase-anchor" tabIndex={-1} />)}
+      <div className="showcase-shell shell">
+        <div data-reveal="0">
+          <p className="section-kicker">{showcase.eyebrow}</p>
+          <h2 id="showcase-title" className="title"><AccentText parts={showcase.title} /></h2>
         </div>
-
-        {staged && (
-          <div role="group" aria-label={showcase.progress} className="showcase-bar">
-            <button type="button" onClick={() => show(active - 1)} disabled={active <= 0} aria-label={showcase.previous} className="showcase-arrow">
-              <Icon name="arrowLeft" size={18} />
-            </button>
-            <ul>
-              {APPS.map((key, index) => (
-                <li key={key}>
-                  <button type="button" onClick={() => show(index)} aria-current={active === index ? 'true' : undefined} className="showcase-name">
-                    {PRODUCTS[key].name}
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <button type="button" onClick={() => show(active + 1)} disabled={active >= APPS.length - 1} aria-label={showcase.next} className="showcase-arrow">
-              <Icon name="arrowRight" size={18} />
-            </button>
-            <span aria-hidden="true" className="showcase-progress" />
+        <div className="showcase-layout">
+          <div className="product-tabs" role="tablist" aria-label={showcase.progress} onKeyDown={onKey}>
+            {APPS.map((key, index) => (
+              <button
+                key={key}
+                ref={(node) => { tabs.current[index] = node }}
+                type="button"
+                role="tab"
+                id={`tab-${key}`}
+                aria-selected={app === key}
+                aria-controls={`panel-${key}`}
+                tabIndex={app === key ? 0 : -1}
+                onClick={() => choose(key)}
+              >
+                <span className="tab-number">{number(index)}</span>
+                <span>{PRODUCTS[key].name}</span>
+              </button>
+            ))}
           </div>
-        )}
+          <div className="product-panels">
+            {APPS.map((key) => (
+              <div
+                key={key}
+                role="tabpanel"
+                id={`panel-${key}`}
+                aria-labelledby={`tab-${key}`}
+                aria-hidden={app !== key}
+                inert={app !== key}
+                className="product-panel"
+              >
+                <ProductLogo product={key} size={34} />
+                <h3>{apps[key].positioning}</h3>
+                <p className="lede">{apps[key].text}</p>
+                <SmartLink className="product-link" href={PRODUCTS[key].url}>
+                  {apps[key].visit}<Icon name="arrowUpRight" size={18} />
+                </SmartLink>
+              </div>
+            ))}
+          </div>
+          <ProductPhones app={app} label={apps[app].screenAlt} />
+        </div>
+        <div className="showcase-progress" aria-hidden="true">
+          <span><b>{number(selected)}</b> / {number(APPS.length - 1)}</span>
+          <div><i style={{ '--progress': (selected + 1) / APPS.length }} /></div>
+        </div>
       </div>
     </section>
   )

@@ -1,6 +1,5 @@
 import playStoreBadge from '../../assets/footer/playstore-badge.png'
-import { useContent } from '../../data/content'
-import { Icon } from '../ui/Icon'
+import { SECTION_IDS, useContent } from '../../data/content'
 import { SELEDOC_LOGO } from '../ui/ProductLogo'
 import { InstagramIcon, LinkedinIcon, TiktokIcon } from '../ui/SocialIcons'
 
@@ -156,7 +155,7 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="order-4 mt-8 border-t border-line pt-6 lg:order-5 lg:col-span-4 lg:mt-12 lg:grid lg:grid-cols-subgrid lg:items-start lg:gap-y-4 lg:py-8">
+            <div id={SECTION_IDS.footerContact} className="order-4 mt-8 border-t border-line pt-6 lg:order-5 lg:col-span-4 lg:mt-12 lg:grid lg:grid-cols-subgrid lg:items-start lg:gap-y-4 lg:py-8">
               <p className={`lg:col-span-4 ${HEADING_CLASS}`}>{footer.labels.stayConnected}</p>
               <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-5 lg:contents">
                 {footer.offices.map((office) => (
@@ -186,10 +185,6 @@ export function Footer() {
           <div aria-hidden="true" className="mt-5 h-px w-full rounded-full bg-line lg:mt-0" />
 
           <div className="flex w-full flex-col items-center justify-center gap-y-2 pt-4 pb-6 text-center">
-            <p className="mb-3 flex max-w-[1024px] items-start justify-center gap-2 rounded-[12px] bg-frost px-4 py-2.5 text-[14px] leading-[1.5] font-medium text-ink xl:text-[15px]">
-              <Icon name="info" size={17} strokeWidth={2} className="mt-[2px] shrink-0 text-royal" />
-              {footer.disclaimer}
-            </p>
             <p className="text-[16px] font-normal text-ink lg:text-[18px] xl:text-[20px]">{footer.legalName}</p>
             <p className="text-[12px] font-normal text-muted lg:text-[14px] xl:text-[16px]">{footer.copyright}</p>
           </div>

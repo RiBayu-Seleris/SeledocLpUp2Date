@@ -41,6 +41,6 @@ function paintWaves(context, width, height, time) {
 }
 
 export function WaveField({ className = '' }) {
-  const ref = useCanvasLoop(paintWaves, { step: 1 })
+  const ref = useCanvasLoop(paintWaves, { step: 2 })
   return <canvas ref={ref} aria-hidden="true" className={`pointer-events-none block ${className}`} />
 }

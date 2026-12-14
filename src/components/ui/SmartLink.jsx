@@ -9,7 +9,7 @@ export const SmartLink = forwardRef(function SmartLink({ href, external, onNavig
 
   const handleClick = (event) => {
     onClick?.(event)
-    if (event.defaultPrevented) return
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
     onNavigate?.()
     if (!isHash) return
     const id = href.slice(1)
@@ -17,9 +17,21 @@ export const SmartLink = forwardRef(function SmartLink({ href, external, onNavig
     event.preventDefault()
     event.stopPropagation()
     start()
+    const oldURL = location.href
+    history.replaceState(history.state, '', id === 'top' ? location.pathname + location.search : href)
+    if (oldURL !== location.href) window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL, newURL: location.href }))
     requestAnimationFrame(() => {
-      scrollTo(anchorTop(id), { duration: 1.4 })
-      history.replaceState(null, '', id === 'top' ? window.location.pathname + window.location.search : href)
+      if (event.detail === 0) {
+        const target = id.startsWith('app-') ? document.getElementById(`tab-${id.slice(4)}`) : document.getElementById(id)
+        if (target) {
+          if (!target.matches('[tabindex],button')) {
+            target.tabIndex = -1
+            target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true })
+          }
+          target.focus({ preventScroll: true })
+        }
+      }
+      scrollTo(anchorTop(id), { duration: 1.15 })
     })
   }
 

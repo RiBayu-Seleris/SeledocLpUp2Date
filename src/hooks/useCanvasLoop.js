@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react'
-import { gsap, prefersReducedMotion } from '../utils/gsap'
+import { gsap, REDUCED_MOTION } from '../utils/gsap'
+import { useMediaQuery } from './useMediaQuery'
 
 export function useCanvasLoop(draw, { step = 2 } = {}) {
   const ref = useRef(null)
+  const still = useMediaQuery(REDUCED_MOTION)
   const latest = useRef(draw)
   latest.current = draw
 
@@ -10,7 +12,6 @@ export function useCanvasLoop(draw, { step = 2 } = {}) {
     const canvas = ref.current
     const context = canvas?.getContext('2d')
     if (!context) return
-    const still = prefersReducedMotion()
     const ratio = Math.min(window.devicePixelRatio || 1, 1.5)
     const size = { width: 0, height: 0 }
     let frame = 0
@@ -49,7 +50,7 @@ export function useCanvasLoop(draw, { step = 2 } = {}) {
       sizes.disconnect()
       views.disconnect()
     }
-  }, [step])
+  }, [step, still])
 
   return ref
 }

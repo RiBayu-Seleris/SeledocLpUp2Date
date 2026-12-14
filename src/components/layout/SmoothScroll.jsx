@@ -1,7 +1,9 @@
 import Lenis from 'lenis'
 import { useEffect, useMemo, useRef } from 'react'
 import { ScrollContext } from '../../hooks/useSmoothScroll'
-import { gsap, prefersReducedMotion, ScrollTrigger } from '../../utils/gsap'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
+import { gsap, prefersReducedMotion, REDUCED_MOTION, ScrollTrigger } from '../../utils/gsap'
+import { anchorTop } from '../../utils/layout'
 
 function resolveTop(target) {
   if (typeof target === 'number') return target
@@ -15,14 +17,14 @@ const easeOutExpo = (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
 export function SmoothScroll({ children }) {
   const lenisRef = useRef(null)
   const stoppedRef = useRef(false)
+  const reduced = useMediaQuery(REDUCED_MOTION)
 
   useEffect(() => {
-    if (prefersReducedMotion()) return
+    if (reduced) return
     const lenis = new Lenis({ duration: 1.1, easing: easeOutExpo, smoothWheel: true, syncTouch: false })
     lenisRef.current = lenis
     if (stoppedRef.current) lenis.stop()
     lenis.on('scroll', ScrollTrigger.update)
-    document.fonts?.ready.then(() => ScrollTrigger.refresh())
     const tick = (time) => lenis.raf(time * 1000)
     gsap.ticker.add(tick)
     gsap.ticker.lagSmoothing(0)
@@ -31,6 +33,20 @@ export function SmoothScroll({ children }) {
       lenis.destroy()
       lenisRef.current = null
     }
+  }, [reduced])
+
+  useEffect(() => {
+    const initialHash = location.hash
+    let active = true
+    document.fonts.ready.then(() => {
+      if (!active) return
+      ScrollTrigger.refresh()
+      const top = initialHash && location.hash === initialHash ? anchorTop(initialHash.slice(1)) : null
+      if (top === null) return
+      if (lenisRef.current) lenisRef.current.scrollTo(top, { immediate: true })
+      else window.scrollTo({ top, behavior: 'instant' })
+    })
+    return () => { active = false }
   }, [])
 
   const api = useMemo(

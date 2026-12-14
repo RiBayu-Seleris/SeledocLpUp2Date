@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-const HERO_SIZES = '(min-width: 1024px) 62vw, 104vw'
+const HERO_SIZES = '(min-width: 1440px) 870px, (min-width: 1024px) 61vw, 100vw'
 const HERO_FONTS = ['sora-latin-wght-normal', 'plus-jakarta-sans-latin-wght-normal']
 
 function preloadHero() {
@@ -15,17 +15,12 @@ function preloadHero() {
         const files = Object.keys(bundle ?? {})
         const find = (name, type) => files.find((file) => new RegExp(`/${name}-[\\w-]{8}\\.${type}$`).test(file))
         const fonts = HERO_FONTS.map((name) => find(name, 'woff2')).filter(Boolean)
-        const [small, large, head] = ['hero-1032', 'hero-1754', 'hero-head'].map((name) => find(name, 'webp'))
-        if (!small || !large || !head) throw new Error('Aset hero untuk preload tidak ditemukan')
+        const [small, large] = ['hero-photo-900', 'hero-photo'].map((name) => find(name, 'webp'))
+        if (!small || !large) throw new Error('Aset hero untuk preload tidak ditemukan')
         return [
           {
             tag: 'link',
-            attrs: { rel: 'preload', as: 'image', type: 'image/webp', imagesrcset: `./${small} 1032w, ./${large} 1754w`, imagesizes: HERO_SIZES, fetchpriority: 'high' },
-            injectTo: 'head',
-          },
-          {
-            tag: 'link',
-            attrs: { rel: 'preload', as: 'image', type: 'image/webp', href: `./${head}` },
+            attrs: { rel: 'preload', as: 'image', type: 'image/webp', imagesrcset: `./${small} 900w, ./${large} 1533w`, imagesizes: HERO_SIZES, fetchpriority: 'high' },
             injectTo: 'head',
           },
           ...fonts.map((file) => ({

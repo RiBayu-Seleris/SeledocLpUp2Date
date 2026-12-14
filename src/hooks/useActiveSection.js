@@ -8,9 +8,14 @@ export function useActiveSection(ids) {
       .split('|')
       .map((id) => document.getElementById(id))
       .filter(Boolean)
+    const visible = new Set()
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id)
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id)
+          else visible.delete(entry.target.id)
+        }
+        setActive(sections.filter((section) => visible.has(section.id)).at(-1)?.id ?? '')
       },
       { rootMargin: '-35% 0px -64% 0px' },
     )

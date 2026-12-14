@@ -1,72 +1,48 @@
-import { AnimatePresence, m } from 'framer-motion'
 import { useId, useRef, useState } from 'react'
-import shield from '../../assets/glass/shield.webp'
 import { SECTION_IDS, useContent } from '../../data/content'
-import { useMotion } from '../../hooks/useMotion'
-import { useLang } from '../../i18n/lang'
-import { gsap, MOTION_OK } from '../../utils/gsap'
+import { useReveal } from '../../hooks/useReveal'
+import { Icon } from '../ui/Icon'
+import { AccentText } from '../ui/SectionText'
+import { SmartLink } from '../ui/SmartLink'
 
 export function Faq() {
-  const { faq } = useContent()
-  const lang = useLang()
   const scope = useRef(null)
   const base = useId()
   const [open, setOpen] = useState(0)
-
-  useMotion(
-    scope,
-    (mm, q) => {
-      mm.add(MOTION_OK, () => {
-        gsap.from(q('[data-rule]'), { scaleX: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: q('[data-list]')[0], start: 'top 82%', once: true } })
-        gsap.from(q('[data-shield]'), { autoAlpha: 0, y: 50, rotate: -18, duration: 1.2, scrollTrigger: { trigger: q('[data-shield]')[0], start: 'top 92%', once: true } })
-      })
-    },
-    [lang],
-  )
+  const { faq } = useContent()
+  useReveal(scope)
 
   return (
     <section id={SECTION_IDS.faq} ref={scope} aria-labelledby="faq-title" className="faq">
-      <div className="shell faq-grid">
-        <div className="faq-side">
-          <h2 id="faq-title" className="title">
-            {faq.title}
-          </h2>
-          <div data-shield className="faq-shield">
-            <img src={shield} alt="" width={247} height={274} loading="lazy" decoding="async" className="float-slow block h-auto w-full" />
+      <div className="shell">
+        <div className="faq-frame" data-reveal="0">
+          <header className="faq-header">
+            <p className="section-pill">{faq.eyebrow}</p>
+            <h2 id="faq-title" className="title"><AccentText parts={faq.title} /></h2>
+          </header>
+          <div className="faq-items">
+            {faq.items.map((item, index) => {
+              const expanded = open === index
+              const question = `${base}-question-${index}`
+              const answer = `${base}-answer-${index}`
+              return (
+                <div className="faq-item" data-expanded={expanded} key={index}>
+                  <h3>
+                    <button type="button" id={question} aria-expanded={expanded} aria-controls={answer} onClick={() => setOpen(expanded ? -1 : index)} className="faq-question">
+                      <span className="faq-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                      <span>{item.question}</span>
+                      <span className="faq-icon"><Icon name={expanded ? 'close' : 'plus'} size={18} strokeWidth={2.5} /></span>
+                    </button>
+                  </h3>
+                  <div id={answer} aria-hidden={!expanded} inert={!expanded} className="faq-answer">
+                    <div><p>{item.answer}</p></div>
+                  </div>
+                </div>
+              )
+            })}
           </div>
+          <SmartLink href={`#${SECTION_IDS.footerContact}`} className="btn btn-bright">{faq.cta}<Icon name="arrowRight" /></SmartLink>
         </div>
-        <ul data-list className="faq-list">
-          {faq.items.map((item, index) => {
-            const shown = open === index
-            return (
-              <li key={item.question}>
-                <span data-rule aria-hidden="true" className="faq-rule" />
-                <h3>
-                  <button type="button" id={`${base}-q${index}`} aria-expanded={shown} aria-controls={`${base}-a${index}`} onClick={() => setOpen(shown ? -1 : index)} className="faq-question">
-                    <span>{item.question}</span>
-                    <span aria-hidden="true" className="faq-sign" data-open={shown || undefined} />
-                  </button>
-                </h3>
-                <AnimatePresence initial={false}>
-                  {shown && (
-                    <m.div
-                      id={`${base}-a${index}`}
-                      role="region"
-                      aria-labelledby={`${base}-q${index}`}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <p className="faq-answer">{item.answer}</p>
-                    </m.div>
-                  )}
-                </AnimatePresence>
-              </li>
-            )
-          })}
-        </ul>
       </div>
     </section>
   )

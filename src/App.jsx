@@ -3,7 +3,6 @@ import { useEffect, useLayoutEffect } from 'react'
 import { Footer } from './components/layout/Footer'
 import { SmoothScroll } from './components/layout/SmoothScroll'
 import { Navbar } from './components/navigation/Navbar'
-import { LensShapes } from './components/ornaments/Shapes'
 import { Business } from './components/sections/Business'
 import { Connect } from './components/sections/Connect'
 import { Experience } from './components/sections/Experience'
@@ -46,7 +45,6 @@ export default function App() {
           <a href="#main" className="skip-link">
             {ui.skip}
           </a>
-          <LensShapes />
           <Navbar />
           <main id="main" tabIndex={-1}>
             <Hero />

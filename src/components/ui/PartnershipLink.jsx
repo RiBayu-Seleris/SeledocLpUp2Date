@@ -2,7 +2,7 @@ import { SECTION_IDS } from '../../data/content'
 import { partnershipHref } from '../../data/site.config'
 import { SmartLink } from './SmartLink'
 
-export function PartnershipLink({ children, className, onPending }) {
+export function PartnershipLink({ children, className, onPending, fallback = `#${SECTION_IDS.contact}` }) {
   const href = partnershipHref()
   if (href) {
     return (
@@ -19,7 +19,7 @@ export function PartnershipLink({ children, className, onPending }) {
     )
   }
   return (
-    <SmartLink href={`#${SECTION_IDS.contact}`} className={className}>
+    <SmartLink href={fallback} className={className}>
       {children}
     </SmartLink>
   )
