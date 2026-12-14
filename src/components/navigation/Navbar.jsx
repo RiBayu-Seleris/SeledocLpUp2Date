@@ -1,6 +1,6 @@
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
-import { CONTENT, SECTION_IDS, useContent } from '../../data/content'
+import { CONTENT, LINKS, SECTION_IDS, useContent } from '../../data/content'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { useScrolledPast } from '../../hooks/useScrolledPast'
 import { useSmoothScroll } from '../../hooks/useSmoothScroll'
@@ -100,7 +100,7 @@ export function Navbar() {
           <div className="flex items-center gap-2.5 justify-self-end sm:gap-3">
             <LanguageSwitch />
             <SmartLink
-              href={`#${SECTION_IDS.partners}`}
+              href={LINKS.app}
               className={`group relative hidden h-10 items-center gap-2 overflow-hidden rounded-[8px] ${CTA_FILL} px-3.5 text-[14px] font-medium whitespace-nowrap text-white shadow-[0_10px_22px_-14px_rgb(10_84_171/0.9)] transition-transform duration-300 active:scale-[0.97] lg:inline-flex xl:h-11 xl:px-4 xl:text-[15px]`}
             >
               <span
@@ -108,6 +108,7 @@ export function Navbar() {
                 className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/25 opacity-0 transition-[left,opacity] duration-700 group-hover:left-[120%] group-hover:opacity-100"
               />
               <span className="relative">{nav.cta}</span>
+              <span className="sr-only">{ui.opensNewTab}</span>
               <Icon
                 name="arrowUpRight"
                 size={14}
@@ -166,11 +167,12 @@ export function Navbar() {
               </ul>
               <div className="mt-2 border-t border-line/80 pt-3 pb-1">
                 <SmartLink
-                  href={`#${SECTION_IDS.partners}`}
+                  href={LINKS.app}
                   onNavigate={close}
                   className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-[10px] ${CTA_FILL} text-[15px] font-medium text-white`}
                 >
                   {nav.cta}
+                  <span className="sr-only">{ui.opensNewTab}</span>
                   <Icon name="arrowUpRight" size={14} strokeWidth={2} />
                 </SmartLink>
               </div>

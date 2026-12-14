@@ -16,6 +16,7 @@ export const SECTION_IDS = {
 const SELERIS = 'https://seleris.ai'
 
 export const LINKS = {
+  app: 'https://seledoc.seleris.ai/masuk',
   playStore: 'https://play.google.com/store/search?q=blooxia&c=apps',
   instagram: 'https://www.instagram.com/selerisindonesia/',
   linkedin: 'https://www.linkedin.com/company/seleris-meditekno-internasional-smi/',
@@ -40,7 +41,7 @@ function footer({ lang, tagline, companyLinks, socials, labels, copyright }) {
       { label: 'Selora', href: 'https://lp-selora.seleris.ai/', icon: 'selora.webp', color: '#087BC1' },
       { label: 'Aurora', href: 'https://auroracare.ai/', icon: 'aurora.webp', color: '#16D2A4' },
       { label: 'Doctex', href: 'https://doctex.id/', icon: 'doctex.webp', color: '#4B1C8F' },
-      { label: 'Seledoc', href: null, icon: 'seledoc.webp', color: '#0A54AB' },
+      { label: 'Seledoc', href: LINKS.app, icon: 'seledoc.webp', color: '#0A54AB' },
     ],
     companyLinks: companyLinks.map((label, index) => ({ label, href: COMPANY_HREFS[index] })),
     offices: [
@@ -94,7 +95,7 @@ export const CONTENT = {
         { href: '#individuals', label: 'Untuk Individu' },
         { href: '#partners', label: 'Untuk Bisnis' },
       ],
-      cta: 'Diskusi Kemitraan',
+      cta: 'Buka Aplikasi',
     },
     apps: {
       selica: {
@@ -366,7 +367,7 @@ export const CONTENT = {
         { href: '#individuals', label: 'For Individuals' },
         { href: '#partners', label: 'For Business' },
       ],
-      cta: 'Discuss Partnership',
+      cta: 'Go to App',
     },
     apps: {
       selica: {
