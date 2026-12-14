@@ -38,7 +38,7 @@ export function Hero() {
   })
 
   return (
-    <section id={SECTION_IDS.hero} ref={scope} aria-labelledby="hero-title" className="hero">
+    <section id={SECTION_IDS.hero} ref={scope} aria-labelledby="hero-title" className="hero" data-ambient>
       <WaveLines hero className="hero-lines" />
       <div className="hero-layout shell">
         <div className="hero-copy">
@@ -70,8 +70,13 @@ export function Hero() {
                 <stop offset=".86" stopColor="#02cee9" />
                 <stop offset="1" stopColor="#00c9f0" />
               </linearGradient>
+              <linearGradient id="hero-edge-glint" x1="180" y1="557" x2="900" y2="205" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#ffffff" stopOpacity="0" />
+                <stop offset=".42" stopColor="#ffffff" stopOpacity=".95" />
+              </linearGradient>
             </defs>
             <path d="M210 558c112 26 350 27 499-9 109-26 162-71 191-146M585 102c138-58 256-57 315 2" stroke="url(#hero-edge-blue)" strokeWidth="7" />
+            <path className="edge-glint" d="M210 558c112 26 350 27 499-9 109-26 162-71 191-146" pathLength="1" />
           </svg>
           {Object.entries(CARDS).map(([app, card]) => (
             <div key={app} className={`hero-card hero-card-${app}`} aria-hidden="true">

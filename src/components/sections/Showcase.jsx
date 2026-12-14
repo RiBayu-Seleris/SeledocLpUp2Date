@@ -15,7 +15,7 @@ import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { useMotion } from '../../hooks/useMotion'
 import { useReveal } from '../../hooks/useReveal'
 import { useSmoothScroll } from '../../hooks/useSmoothScroll'
-import { ScrollTrigger, STAGED } from '../../utils/gsap'
+import { ScrollTrigger, STAGED, STAGED_COMPACT } from '../../utils/gsap'
 import { registerAnchor } from '../../utils/layout'
 import { Icon } from '../ui/Icon'
 import { ProductLogo } from '../ui/ProductLogo'
@@ -28,8 +28,6 @@ const SCENES = {
   selfit: { height: 911, layers: [selfitLeft, selfitRight, selfitCenter] },
 }
 
-const number = (index) => String(index + 1).padStart(2, '0')
-
 function appFromHash() {
   return APPS.find((app) => window.location.hash === `#app-${app}`)
 }
@@ -40,31 +38,33 @@ function ProductPhones({ app, label }) {
 
   return (
     <div className="showcase-art" role="img" aria-label={label}>
-      <AnimatePresence initial={false}>
-        <m.div
-          key={app}
-          className="showcase-phones"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: reduce ? 0 : 0.32 }}
-        >
-          {layers.map((layer, index) => (
-            <m.img
-              key={layer}
-              src={layer}
-              alt=""
-              width="1500"
-              height={height}
-              loading="lazy"
-              decoding="async"
-              initial={reduce ? false : { x: [-22, 22, 0][index], y: 10 }}
-              animate={{ x: 0, y: 0 }}
-              transition={{ duration: reduce ? 0 : 0.48, delay: reduce ? 0 : index * 0.035 }}
-            />
-          ))}
-        </m.div>
-      </AnimatePresence>
+      <div className="showcase-float">
+        <AnimatePresence initial={false}>
+          <m.div
+            key={app}
+            className="showcase-phones"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.32 }}
+          >
+            {layers.map((layer, index) => (
+              <m.img
+                key={layer}
+                src={layer}
+                alt=""
+                width="1500"
+                height={height}
+                loading="lazy"
+                decoding="async"
+                initial={reduce ? false : { x: [-22, 22, 0][index], y: 10 }}
+                animate={{ x: 0, y: 0 }}
+                transition={{ duration: reduce ? 0 : 0.48, delay: reduce ? 0 : index * 0.035 }}
+              />
+            ))}
+          </m.div>
+        </AnimatePresence>
+      </div>
     </div>
   )
 }
@@ -75,31 +75,42 @@ export function Showcase() {
   const { showcase, apps } = useContent()
   const [app, setApp] = useState(() => appFromHash() ?? APPS[0])
   const selected = APPS.indexOf(app)
-  const staged = useMediaQuery(STAGED)
+  const wide = useMediaQuery(STAGED)
+  const compact = useMediaQuery(STAGED_COMPACT)
+  const staged = wide || compact
+  const pin = useRef(null)
   const steering = useRef(false)
   const release = useRef(0)
   const { scrollTo } = useSmoothScroll()
   useReveal(scope)
 
   const stepTop = (index) => {
+    const trigger = pin.current
+    if (trigger) return trigger.start + (trigger.end - trigger.start) * ((index + 0.5) / APPS.length)
     const root = scope.current
     const travel = root.offsetHeight - window.innerHeight
     return root.getBoundingClientRect().top + window.scrollY + travel * ((index + 0.5) / APPS.length)
   }
 
   useMotion(scope, (media, select, root) => {
-    media.add(STAGED, () => {
-      ScrollTrigger.create({
-        trigger: root,
-        start: 'top top',
-        end: 'bottom bottom',
+    const track = (range) => {
+      const [bar] = select('.showcase-progress i')
+      pin.current = ScrollTrigger.create({
+        ...range,
         onUpdate(self) {
+          bar?.style.setProperty('--fill', String((1 + self.progress * (APPS.length - 1)) / APPS.length))
           if (steering.current) return
           const next = APPS[Math.min(APPS.length - 1, Math.floor(self.progress * APPS.length))]
           setApp((current) => (current === next ? current : next))
         },
       })
-    })
+      return () => {
+        pin.current = null
+        bar?.style.removeProperty('--fill')
+      }
+    }
+    media.add(STAGED, () => track({ trigger: root, start: 'top top', end: 'bottom bottom' }))
+    media.add(STAGED_COMPACT, () => track({ trigger: select('.showcase-pin')[0], start: 'top top', endTrigger: root, end: 'bottom bottom' }))
   })
 
   useLayoutEffect(() => {
@@ -157,57 +168,58 @@ export function Showcase() {
   }
 
   return (
-    <section ref={scope} id={SECTION_IDS.intelligence} aria-labelledby="showcase-title" className="showcase" data-app={app} data-staged={staged || undefined}>
+    <section ref={scope} id={SECTION_IDS.intelligence} aria-labelledby="showcase-title" className="showcase" data-app={app} data-staged={wide ? 'wide' : compact ? 'compact' : undefined} data-ambient>
       {APPS.map((key) => <span key={key} id={`app-${key}`} className="showcase-anchor" tabIndex={-1} />)}
       <div className="showcase-shell shell">
         <div data-reveal="0">
           <p className="section-kicker">{showcase.eyebrow}</p>
           <h2 id="showcase-title" className="title"><AccentText parts={showcase.title} /></h2>
         </div>
-        <div className="showcase-layout">
-          <div className="product-tabs" role="tablist" aria-label={showcase.progress} onKeyDown={onKey}>
-            {APPS.map((key, index) => (
-              <button
-                key={key}
-                ref={(node) => { tabs.current[index] = node }}
-                type="button"
-                role="tab"
-                id={`tab-${key}`}
-                aria-selected={app === key}
-                aria-controls={`panel-${key}`}
-                tabIndex={app === key ? 0 : -1}
-                onClick={() => choose(key)}
-              >
-                <span className="tab-number">{number(index)}</span>
-                <span>{PRODUCTS[key].name}</span>
-              </button>
-            ))}
+        <span className="showcase-pin" aria-hidden="true" />
+        <div className="showcase-stage">
+          <div className="showcase-layout">
+            <div className="product-tabs" role="tablist" aria-label={showcase.progress} onKeyDown={onKey}>
+              {APPS.map((key, index) => (
+                <button
+                  key={key}
+                  ref={(node) => { tabs.current[index] = node }}
+                  type="button"
+                  role="tab"
+                  id={`tab-${key}`}
+                  aria-selected={app === key}
+                  aria-controls={`panel-${key}`}
+                  tabIndex={app === key ? 0 : -1}
+                  onClick={() => choose(key)}
+                >
+                  {PRODUCTS[key].name}
+                </button>
+              ))}
+            </div>
+            <div className="product-panels">
+              {APPS.map((key) => (
+                <div
+                  key={key}
+                  role="tabpanel"
+                  id={`panel-${key}`}
+                  aria-labelledby={`tab-${key}`}
+                  aria-hidden={app !== key}
+                  inert={app !== key}
+                  className="product-panel"
+                >
+                  <ProductLogo product={key} size={34} />
+                  <h3>{apps[key].positioning}</h3>
+                  <p className="lede">{apps[key].text}</p>
+                  <SmartLink className="product-link" href={PRODUCTS[key].url}>
+                    {apps[key].visit}<Icon name="arrowUpRight" size={18} />
+                  </SmartLink>
+                </div>
+              ))}
+            </div>
+            <ProductPhones app={app} label={apps[app].screenAlt} />
           </div>
-          <div className="product-panels">
-            {APPS.map((key) => (
-              <div
-                key={key}
-                role="tabpanel"
-                id={`panel-${key}`}
-                aria-labelledby={`tab-${key}`}
-                aria-hidden={app !== key}
-                inert={app !== key}
-                className="product-panel"
-              >
-                <ProductLogo product={key} size={34} />
-                <h3>{apps[key].positioning}</h3>
-                <p className="lede">{apps[key].text}</p>
-                <SmartLink className="product-link" href={PRODUCTS[key].url}>
-                  {apps[key].visit}<Icon name="arrowUpRight" size={18} />
-                </SmartLink>
-              </div>
-            ))}
+          <div className="showcase-progress" aria-hidden="true">
+            <i style={{ '--progress': (selected + 1) / APPS.length }} />
           </div>
-          <ProductPhones app={app} label={apps[app].screenAlt} />
-        </div>
-        <div className="showcase-progress" aria-hidden="true">
-          <span><b>{number(selected)}</b> / {number(APPS.length - 1)}</span>
-          <div><i style={{ '--progress': (selected + 1) / APPS.length }} /></div>
         </div>
       </div>
     </section>

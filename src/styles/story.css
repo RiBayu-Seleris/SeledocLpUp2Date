@@ -206,9 +206,10 @@
 
 .connect-diagram {
   position: relative;
-  width: min(100%, 560px);
+  width: min(100%, max(560px, min(33vw + 307px, (100svh - var(--nav-clear) - 40px) * 1.222, 800px)));
   margin: clamp(20px, 2vw, 30px) auto;
   aspect-ratio: 1.222;
+  container-type: inline-size;
 }
 
 .connect-node {
@@ -276,18 +277,18 @@
 }
 
 .connect-app svg {
-  width: clamp(31px, 4vw, 53px);
+  width: clamp(24px, 9.4cqw, 75px);
   color: var(--node);
 }
 
 .connect-app b {
-  font-size: clamp(1rem, 2vw, 1.56rem);
+  font-size: clamp(1rem, 4.45cqw, 2.2rem);
 }
 
 .connect-app span {
   max-width: 13ch;
   color: #f2f8ff;
-  font-size: clamp(0.7rem, 1.05vw, 0.92rem);
+  font-size: clamp(0.7rem, 2.63cqw, 1.25rem);
 }
 
 .connect-logo {
@@ -768,6 +769,57 @@
     width: min(86%, 380px);
     height: auto;
     justify-self: end;
+  }
+}
+
+@media (max-width: 599px) {
+  .connect-diagram {
+    left: 50%;
+    width: min(100vw - 20px, 560px);
+    margin-inline: 0;
+    translate: -50% 0;
+  }
+
+  .connect-logo {
+    top: 50%;
+    left: 33%;
+    width: 34%;
+  }
+
+  .connect-app {
+    gap: 3px;
+  }
+
+  .connect-app svg {
+    width: clamp(22px, 7.4cqw, 53px);
+  }
+
+  .connect-app b {
+    font-size: clamp(0.98rem, 4.95cqw, 1.56rem);
+  }
+
+  .connect-app span {
+    max-width: none;
+    font-size: clamp(0.7rem, 3.3cqw, 0.92rem);
+    line-height: 1.25;
+  }
+
+  .connect-node[data-app='selora'] .connect-app {
+    top: 13%;
+    left: 50%;
+    width: 66%;
+  }
+
+  .connect-node[data-app='selica'] .connect-app {
+    top: 35%;
+    left: 36%;
+    width: 56%;
+  }
+
+  .connect-node[data-app='selfit'] .connect-app {
+    top: 35%;
+    left: 64%;
+    width: 56%;
   }
 }
 

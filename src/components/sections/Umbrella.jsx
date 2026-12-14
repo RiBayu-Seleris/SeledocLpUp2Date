@@ -16,6 +16,11 @@ const ICONS = ['layers', 'bolt', 'shield']
 const BODY = 'M55 640 L36 506 A476 476 0 0 1 988 506 L970 640 Q512 700 55 640 Z'
 const RIM = 'M55 640 L36 506 A476 476 0 0 1 988 506 L970 640'
 const LINES = 'M530 250 V317 M530 284 H296 Q267 284 267 306 V317 M530 284 H776 Q805 284 805 306 V317'
+const PULSES = {
+  selica: 'M530 252 V284 H296 Q267 284 267 306 V317',
+  selora: 'M530 252 V317',
+  selfit: 'M530 252 V284 H776 Q805 284 805 306 V317',
+}
 const PLINTHS = {
   selica: { x: 267, top: '#e6fbf6', side: '#93e2d1', glow: '#2fd3b8' },
   selora: { x: 530, top: '#fdeaf8', side: '#f3b7e1', glow: '#f07fd2' },
@@ -74,6 +79,42 @@ function DomeBack() {
       </g>
       <path d={LINES} stroke="#bfe5ff" strokeWidth="10" strokeOpacity="0.7" filter="url(#dome-line-glow)" />
       <path d={LINES} stroke="#eef9ff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function DomeGlow() {
+  return (
+    <svg className="dome-layer dome-fx" viewBox="0 0 1030 820" fill="none" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="dome-fx-clip">
+          <path d={BODY} />
+        </clipPath>
+        <linearGradient id="dome-fx-sweep" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
+          <stop offset="0.5" stopColor="#ffffff" stopOpacity="0.36" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <g clipPath="url(#dome-fx-clip)">
+        <rect className="dome-sweep" x="-420" y="0" width="260" height="820" fill="url(#dome-fx-sweep)" />
+      </g>
+      {APPS.map((app) => (
+        <g key={app} className="dome-pulse" style={{ '--glow': PLINTHS[app].glow }}>
+          <path d={PULSES[app]} strokeWidth="13" />
+          <path d={PULSES[app]} strokeWidth="4.5" />
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+function DomeRipples() {
+  return (
+    <svg className="dome-layer dome-fx dome-ripples" viewBox="0 0 1030 820" fill="none" aria-hidden="true" focusable="false">
+      {APPS.map((app, index) => (
+        <ellipse key={app} className="dome-ripple" cx={PLINTHS[app].x} cy="648" rx="122" ry="30" stroke={PLINTHS[app].glow} strokeWidth="2.5" style={{ '--n': index }} />
+      ))}
     </svg>
   )
 }
@@ -160,7 +201,7 @@ export function Umbrella() {
   useReveal(scope)
 
   return (
-    <section id={SECTION_IDS.ecosystem} ref={scope} aria-labelledby="ecosystem-title" className="umbrella">
+    <section id={SECTION_IDS.ecosystem} ref={scope} aria-labelledby="ecosystem-title" className="umbrella" data-ambient>
       <BlueCurves />
       <div className="umbrella-layout shell">
         <div className="umbrella-copy" data-reveal="0">
@@ -173,10 +214,12 @@ export function Umbrella() {
         </div>
         <div className="dome" aria-label={ecosystem.sceneLabel} role="group">
           <DomeBack />
+          <DomeGlow />
           <div className="dome-logo" data-reveal="0">
             <img src={SELEDOC_LOGO.src} width={SELEDOC_LOGO.width} height={SELEDOC_LOGO.height} alt={ui.logoAlt} loading="lazy" decoding="async" />
           </div>
           <DomeFloor />
+          <DomeRipples />
           <ul className="dome-products">
             {APPS.map((app, index) => (
               <li key={app} data-app={app} data-reveal={index + 1}>

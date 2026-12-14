@@ -1,0 +1,249 @@
+.wave-comet,
+.edge-glint,
+.dome-fx {
+  display: none;
+}
+
+.hero-lines,
+.connect-waves {
+  --comet: #0b84df;
+}
+
+.final-waves {
+  --comet: #a3e8ff;
+}
+
+.business-tile-waves {
+  --comet: #ffffff;
+}
+
+.dome-ripples {
+  z-index: 1;
+}
+
+.showcase-float {
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dome-fx {
+    will-change: transform;
+  }
+
+  .wave-comet {
+    display: inline;
+  }
+
+  .wave-comet path {
+    stroke: var(--comet, currentColor);
+    stroke-linecap: round;
+    stroke-dasharray: 0.09 1.51;
+    stroke-dashoffset: 1.6;
+    animation: comet-run calc(13s + var(--c) * 3s) linear infinite;
+    animation-delay: calc(var(--c) * -7s);
+  }
+
+  .wave-comet path:first-child {
+    stroke-opacity: 0.14;
+  }
+
+  .wave-comet path:last-child {
+    stroke-opacity: 0.8;
+  }
+
+  .business-tile-waves .wave-comet path:first-child {
+    stroke-width: 16;
+  }
+
+  .business-tile-waves .wave-comet path:last-child {
+    stroke-width: 6;
+  }
+
+  .edge-glint {
+    display: inline;
+    stroke: url(#hero-edge-glint);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-dasharray: 0.16 1.84;
+    stroke-dashoffset: 2;
+    stroke-opacity: 0.75;
+    animation: comet-run 12s linear infinite;
+    animation-delay: -4s;
+  }
+
+  .dome-fx {
+    display: block;
+  }
+
+  .dome-sweep {
+    transform: skewX(-16deg);
+    animation: dome-sweep 15s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+    animation-delay: -9s;
+  }
+
+  .dome-pulse path {
+    stroke: var(--glow);
+    stroke-linecap: round;
+    stroke-dasharray: 46 600;
+    stroke-dashoffset: 646;
+    animation: comet-run 6s linear infinite;
+  }
+
+  .dome-pulse path:first-child {
+    stroke-opacity: 0.2;
+  }
+
+  .dome-pulse path:last-child {
+    stroke-opacity: 0.85;
+  }
+
+  .dome-ripple {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: dome-ripple 6s ease-out infinite;
+    animation-delay: calc(var(--n) * -2s);
+  }
+
+  .dome-products img {
+    animation: dome-float 5.2s ease-in-out infinite alternate;
+  }
+
+  .dome-products [data-app='selora'] img {
+    animation-delay: -1.7s;
+  }
+
+  .dome-products [data-app='selfit'] img {
+    animation-delay: -3.4s;
+  }
+
+  .showcase-float {
+    animation: showcase-float 6.4s ease-in-out infinite alternate;
+  }
+
+  .showcase-art::after {
+    animation: shadow-breathe 6.4s ease-in-out infinite alternate;
+  }
+
+  .experience-figure img {
+    animation: float-soft 5.6s ease-in-out infinite alternate;
+  }
+
+  .individuals-art::before {
+    animation: blob-morph 16s ease-in-out infinite alternate;
+  }
+
+  .individuals-pair {
+    animation: float-soft 6s ease-in-out infinite alternate;
+    animation-delay: -2s;
+  }
+
+  .connect-node::before {
+    animation: halo-breathe 5s ease-in-out infinite alternate;
+  }
+
+  .connect-node[data-app='selica']::before {
+    animation-delay: -1.6s;
+  }
+
+  .connect-node[data-app='selfit']::before {
+    animation-delay: -3.2s;
+  }
+
+  .final-decoration::after {
+    animation: ring-sway 14s ease-in-out infinite alternate;
+  }
+}
+
+[data-ambient]:not([data-live]) *,
+[data-ambient]:not([data-live]) ::before,
+[data-ambient]:not([data-live]) ::after {
+  animation-play-state: paused !important;
+}
+
+@keyframes comet-run {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dome-sweep {
+  0% {
+    transform: translateX(0) skewX(-16deg);
+  }
+  40%,
+  100% {
+    transform: translateX(1750px) skewX(-16deg);
+  }
+}
+
+@keyframes dome-ripple {
+  0% {
+    transform: scale(0.97);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes dome-float {
+  to {
+    transform: translateY(-1.1cqw);
+  }
+}
+
+@keyframes float-soft {
+  to {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes showcase-float {
+  to {
+    transform: translateY(-2.2%);
+  }
+}
+
+@keyframes shadow-breathe {
+  to {
+    scale: 0.9;
+    opacity: 0.7;
+  }
+}
+
+@keyframes blob-morph {
+  from {
+    border-radius: 25% 66% 62% 28% / 31% 44% 56% 61%;
+    rotate: 12deg;
+  }
+  to {
+    border-radius: 56% 38% 44% 58% / 46% 57% 40% 52%;
+    rotate: 19deg;
+  }
+}
+
+@keyframes halo-breathe {
+  from {
+    scale: 1;
+    opacity: 0.7;
+  }
+  to {
+    scale: 1.07;
+    opacity: 1;
+  }
+}
+
+@keyframes ring-sway {
+  from {
+    rotate: -38deg;
+  }
+  to {
+    rotate: -29deg;
+  }
+}

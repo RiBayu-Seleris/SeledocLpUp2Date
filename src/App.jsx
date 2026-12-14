@@ -38,6 +38,15 @@ export default function App() {
     return () => cancelAnimationFrame(frame)
   }, [meta])
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.target.toggleAttribute('data-live', entry.isIntersecting)),
+      { rootMargin: '12% 0px' },
+    )
+    document.querySelectorAll('[data-ambient]').forEach((node) => observer.observe(node))
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <LazyMotion features={loadFeatures} strict>
       <MotionConfig reducedMotion="user">

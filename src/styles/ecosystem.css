@@ -248,14 +248,6 @@
   background: var(--app-soft);
 }
 
-.tab-number {
-  color: #51627f;
-}
-
-.product-tabs [aria-selected='true'] .tab-number {
-  color: var(--app);
-}
-
 .product-panels {
   display: grid;
   min-width: 0;
@@ -345,20 +337,7 @@
 }
 
 .showcase-progress {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 430px);
-  align-items: center;
-  gap: clamp(16px, 3vw, 38px);
-  font-size: 0.94rem;
-  font-weight: 700;
-  color: #51627f;
-}
-
-.showcase-progress b {
-  color: var(--app);
-}
-
-.showcase-progress div {
+  width: min(100%, 430px);
   height: 5px;
   overflow: hidden;
   border-radius: 99px;
@@ -369,7 +348,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  transform: scaleX(var(--progress));
+  transform: scaleX(var(--fill, var(--progress)));
   transform-origin: left;
   background: var(--app);
   transition: transform 0.4s var(--ease-out-soft), background-color 0.3s;
@@ -399,7 +378,7 @@
   .product-tabs button {
     justify-items: center;
     align-content: center;
-    gap: 3px;
+    min-height: 46px;
     padding: 7px 6px;
     border: 1px solid #d2dcec;
     text-align: center;
@@ -601,11 +580,16 @@
   }
 }
 
-.showcase[data-staged] {
+.showcase-pin {
+  display: block;
+  height: 0;
+}
+
+.showcase[data-staged='wide'] {
   height: 250svh;
 }
 
-.showcase[data-staged] .showcase-shell {
+.showcase[data-staged='wide'] .showcase-shell {
   position: sticky;
   top: 0;
   display: flex;
@@ -615,8 +599,50 @@
   padding-block: calc(var(--nav-clear) - 6px) 26px;
 }
 
-.showcase[data-staged] .showcase-art {
+.showcase[data-staged='wide'] .showcase-art {
   width: min(118%, 720px, (100svh - 270px) * 1.43);
+}
+
+.showcase[data-staged='compact'] {
+  height: 320svh;
+}
+
+.showcase[data-staged='compact'] .showcase-shell {
+  height: 100%;
+  padding-bottom: 0;
+}
+
+.showcase[data-staged='compact'] .showcase-stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  height: 100svh;
+  padding-block: calc(var(--nav-clear) + 4px) 18px;
+  container-type: inline-size;
+}
+
+.showcase[data-staged='compact'] .showcase-layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 12px;
+  margin-block: 0;
+}
+
+.showcase[data-staged='compact'] .product-panel h3 {
+  font-size: clamp(1.3rem, 5.6vw, 1.9rem);
+}
+
+.showcase[data-staged='compact'] .showcase-art {
+  width: auto;
+  height: min(100%, min(100cqw, 600px) / 1.43);
+  max-width: 100%;
+  align-self: center;
+  justify-self: center;
 }
 
 @media (min-width: 1024px) {

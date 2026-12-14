@@ -16,7 +16,7 @@ export function Individuals() {
   useReveal(scope)
 
   return (
-    <section id={SECTION_IDS.individuals} ref={scope} aria-labelledby="individuals-title" className="individuals">
+    <section id={SECTION_IDS.individuals} ref={scope} aria-labelledby="individuals-title" className="individuals" data-ambient>
       <div className="individuals-layout shell">
         <div className="individuals-art" data-reveal="0">
           <div className="individuals-home">

@@ -13,7 +13,7 @@ export function Experience() {
   useReveal(scope)
 
   return (
-    <section id={SECTION_IDS.experience} ref={scope} aria-labelledby="experience-title" className="experience">
+    <section id={SECTION_IDS.experience} ref={scope} aria-labelledby="experience-title" className="experience" data-ambient>
       <BlueCurves />
       <div className="experience-layout shell">
         <div className="experience-copy" data-reveal="0">

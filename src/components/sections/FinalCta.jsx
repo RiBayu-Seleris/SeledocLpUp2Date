@@ -15,7 +15,7 @@ export function FinalCta() {
   useReveal(scope)
 
   return (
-    <section id={SECTION_IDS.contact} ref={scope} aria-labelledby="final-title" className="final">
+    <section id={SECTION_IDS.contact} ref={scope} aria-labelledby="final-title" className="final" data-ambient>
       <div className="shell">
         <div className="final-panel">
           <div className="final-decoration" aria-hidden="true"><WaveLines className="final-waves" /></div>

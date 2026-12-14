@@ -15,7 +15,7 @@ export function Business() {
   useReveal(scope)
 
   return (
-    <section id={SECTION_IDS.partners} ref={scope} aria-labelledby="partners-title" className="business">
+    <section id={SECTION_IDS.partners} ref={scope} aria-labelledby="partners-title" className="business" data-ambient>
       <div className="shell">
         <div className="business-layout">
           <div className="business-copy" data-reveal="0">
