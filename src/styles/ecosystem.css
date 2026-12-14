@@ -207,6 +207,7 @@
 .product-tabs button {
   position: relative;
   display: grid;
+  align-content: center;
   min-height: 54px;
   padding: 7px 10px 7px 26px;
   text-align: left;
@@ -377,7 +378,6 @@
 
   .product-tabs button {
     justify-items: center;
-    align-content: center;
     min-height: 46px;
     padding: 7px 6px;
     border: 1px solid #d2dcec;
