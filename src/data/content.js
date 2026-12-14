@@ -8,7 +8,6 @@ export const SECTION_IDS = {
   experience: 'experience',
   individuals: 'individuals',
   partners: 'partners',
-  glance: 'glance',
   faq: 'faq',
   contact: 'contact',
   footerContact: 'footer-contact',
@@ -284,38 +283,6 @@ export const CONTENT = {
       cta: "Diskusikan Kemitraan",
       photoAlt: "Tim berdiskusi di ruang rapat dengan layar bertema kesehatan digital"
     },
-    glance: {
-      eyebrow: "SELEDOC Sekilas",
-      title: [
-        "Satu ekosistem, ",
-        "dalam sekilas"
-      ],
-      body: "Gambaran singkat bagaimana SELEDOC menyatukan layanan kesehatan digital di bawah satu payung.",
-      stats: [
-        {
-          value: "1",
-          title: "Platform induk",
-          body: "Payung untuk telemedisin dan konsultasi dokter online."
-        },
-        {
-          value: "3",
-          title: "Aplikasi dalam satu payung",
-          body: "Masing-masing membawa kecerdasan yang berbeda."
-        },
-        {
-          value: "4",
-          title: "Bidang dalam satu visi",
-          body: "Bergerak bersama menuju kesehatan digital yang terhubung."
-        }
-      ],
-      fields: [
-        "Kesehatan",
-        "Kecantikan",
-        "Kebugaran",
-        "Telemedisin"
-      ],
-      status: "Dalam pengembangan"
-    },
     faq: {
       eyebrow: "Tanya Jawab SELEDOC",
       title: [
@@ -585,38 +552,6 @@ export const CONTENT = {
       ],
       cta: "Discuss Partnership",
       photoAlt: "A team meeting in front of a digital healthcare display"
-    },
-    glance: {
-      eyebrow: "SELEDOC at a Glance",
-      title: [
-        "One ecosystem, ",
-        "at a glance"
-      ],
-      body: "A quick look at how SELEDOC brings digital healthcare together under one umbrella.",
-      stats: [
-        {
-          value: "1",
-          title: "Parent platform",
-          body: "The umbrella for telemedicine and online doctor consultations."
-        },
-        {
-          value: "3",
-          title: "Apps under one umbrella",
-          body: "Each one brings its own kind of intelligence."
-        },
-        {
-          value: "4",
-          title: "Areas, one vision",
-          body: "Moving together toward connected digital healthcare."
-        }
-      ],
-      fields: [
-        "Health",
-        "Beauty",
-        "Wellness",
-        "Telemedicine"
-      ],
-      status: "In development"
     },
     faq: {
       eyebrow: "SELEDOC Q&A",

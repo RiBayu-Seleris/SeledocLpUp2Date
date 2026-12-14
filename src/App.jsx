@@ -8,7 +8,6 @@ import { Connect } from './components/sections/Connect'
 import { Experience } from './components/sections/Experience'
 import { Faq } from './components/sections/Faq'
 import { FinalCta } from './components/sections/FinalCta'
-import { Glance } from './components/sections/Glance'
 import { Hero } from './components/sections/Hero'
 import { Individuals } from './components/sections/Individuals'
 import { Showcase } from './components/sections/Showcase'
@@ -65,7 +64,6 @@ export default function App() {
             <Individuals />
             <Connect />
             <Business />
-            <Glance />
             <Faq />
             <FinalCta />
           </main>

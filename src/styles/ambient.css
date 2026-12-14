@@ -13,8 +13,7 @@
   --comet: #a3e8ff;
 }
 
-.business-tile-waves,
-.glance-waves {
+.business-tile-waves {
   --comet: #ffffff;
 }
 
@@ -53,13 +52,11 @@
     stroke-opacity: 0.8;
   }
 
-  .business-tile-waves .wave-comet path:first-child,
-  .glance-waves .wave-comet path:first-child {
+  .business-tile-waves .wave-comet path:first-child {
     stroke-width: 16;
   }
 
-  .business-tile-waves .wave-comet path:last-child,
-  .glance-waves .wave-comet path:last-child {
+  .business-tile-waves .wave-comet path:last-child {
     stroke-width: 6;
   }
 
